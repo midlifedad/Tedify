@@ -151,13 +151,59 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| — | — | — |
+| PRES-01 | Phase 1 | Pending |
+| PRES-02 | Phase 1 | Pending |
+| PRES-03 | Phase 1 | Pending |
+| PRES-04 | Phase 1 | Pending |
+| PRES-05 | Phase 1 | Pending |
+| SLIDE-01 | Phase 1 | Pending |
+| SLIDE-02 | Phase 1 | Pending |
+| SLIDE-03 | Phase 1 | Pending |
+| SLIDE-04 | Phase 1 | Pending |
+| SLIDE-05 | Phase 1 | Pending |
+| SLIDE-06 | Phase 1 | Pending |
+| GEN-01 | Phase 2 | Pending |
+| GEN-02 | Phase 2 | Pending |
+| GEN-03 | Phase 2 | Pending |
+| CLI-01 | Phase 2 | Pending |
+| CLI-02 | Phase 2 | Pending |
+| CLI-03 | Phase 4 | Pending |
+| MCP-01 | Phase 3 | Pending |
+| MCP-02 | Phase 3 | Pending |
+| MCP-03 | Phase 3 | Pending |
+| MCP-04 | Phase 3 | Pending |
+| TMPL-01 | Phase 4 | Pending |
+| TMPL-02 | Phase 4 | Pending |
+| TMPL-03 | Phase 4 | Pending |
+| TMPL-04 | Phase 4 | Pending |
+| TMPL-05 | Phase 4 | Pending |
+| COMP-01 | Phase 4 | Pending |
+| COMP-02 | Phase 4 | Pending |
+| COMP-03 | Phase 4 | Pending |
+| COMP-04 | Phase 4 | Pending |
+| GSLD-01 | Phase 5 | Pending |
+| GSLD-02 | Phase 5 | Pending |
+| GSLD-03 | Phase 5 | Pending |
+| GSLD-04 | Phase 5 | Pending |
+| UI-01 | Phase 6 | Pending |
+| UI-02 | Phase 6 | Pending |
+| UI-03 | Phase 6 | Pending |
+| UI-04 | Phase 6 | Pending |
+| UI-05 | Phase 6 | Pending |
+| LIVE-01 | Phase 3 | Pending |
+| LIVE-02 | Phase 3 | Pending |
+| DEPL-01 | Phase 1 | Pending |
+| DEPL-02 | Phase 7 | Pending |
+| DEPL-03 | Phase 7 | Pending |
+| SLVD-01 | Phase 7 | Pending |
+| SLVD-02 | Phase 7 | Pending |
+| SLVD-03 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 42 total
-- Mapped to phases: 0
-- Unmapped: 42 ⚠️
+- v1 requirements: 47 total
+- Mapped to phases: 47
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 after initial definition*
+*Last updated: 2026-03-13 -- traceability updated with phase mappings*

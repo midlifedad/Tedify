@@ -1,0 +1,165 @@
+# Roadmap: Tedify
+
+## Overview
+
+Build Tedify, an agentic-first presentation platform on Slidev. The architecture flows from data layer through operations to interfaces: PGLite + Drizzle schema first, then the generation pipeline and CLI to validate operations, then MCP server and live reload to close the agent feedback loop, then templates and components to enable rich slide creation, then Google Slides embed for interoperability, then the dashboard UI for human viewing/tweaking, and finally cloud deployment at tedify.app. Each phase delivers a testable, coherent capability that subsequent phases build on.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Data Layer & Monorepo Foundation** - PGLite + Drizzle schema, storage abstraction, pnpm workspace, core skeleton
+- [ ] **Phase 2: Generation Pipeline & CLI** - Per-slide-to-slides.md pipeline, CLI with all CRUD operations and --json output
+- [ ] **Phase 3: MCP Server & Live Reload** - Agent-callable MCP tools over stdio, WebSocket live reload on changes
+- [ ] **Phase 4: Template System & Component Registry** - Parameterized templates, component registry, curated starter libraries
+- [ ] **Phase 5: Google Slides Embed** - Embed-by-reference with URL parsing, iframe rendering, embed badges
+- [ ] **Phase 6: Dashboard UI** - Presentation dashboard, drag-and-drop reordering, inline editor, template/component browser
+- [ ] **Phase 7: Cloud Deployment & Slidev Verification** - Production Postgres, S3 storage, tedify.app deployment, Slidev feature verification
+
+## Phase Details
+
+### Phase 1: Data Layer & Monorepo Foundation
+**Goal**: A working data layer where presentations and slides can be created, read, updated, and deleted through code, with files stored via a mode-agnostic storage adapter
+**Depends on**: Nothing (first phase)
+**Requirements**: PRES-01, PRES-02, PRES-03, PRES-04, PRES-05, SLIDE-01, SLIDE-02, SLIDE-03, SLIDE-04, SLIDE-05, SLIDE-06, DEPL-01
+**Success Criteria** (what must be TRUE):
+  1. pnpm monorepo builds with ESM throughout and cross-package imports work correctly
+  2. PGLite-backed Drizzle schema creates all tables (presentations, slides, templates, components, assets) with migrations
+  3. Presentation and slide CRUD operations work via @tedify/core function calls with test coverage
+  4. StorageAdapter interface exists with a working LocalFS implementation that reads/writes slide Markdown files
+  5. Per-slide file architecture is proven: creating a slide writes an individual .md file, and the DB tracks ordering
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: pnpm monorepo scaffolding and ESM configuration
+- [ ] 01-02: Drizzle schema and PGLite connection factory
+- [ ] 01-03: @tedify/core presentation and slide operations with StorageAdapter
+
+### Phase 2: Generation Pipeline & CLI
+**Goal**: A user can perform all presentation and slide operations via CLI, and per-slide files compose into a valid slides.md for Slidev rendering
+**Depends on**: Phase 1
+**Requirements**: GEN-01, GEN-02, GEN-03, CLI-01, CLI-02
+**Success Criteria** (what must be TRUE):
+  1. Per-slide Markdown files compose into a single slides.md in database-defined order with correct `---` separators
+  2. Generation completes in under 50ms for a 50-slide presentation
+  3. Slide changes trigger regeneration without infinite HMR loop (write-lock + content hash or `src` import)
+  4. CLI commands follow noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`) for all slide and presentation operations
+  5. All CLI commands support `--json` flag returning structured JSON with consistent envelope format
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: slides.md generation pipeline with loop prevention
+- [ ] 02-02: @tedify/cli with presentation and slide commands
+
+### Phase 3: MCP Server & Live Reload
+**Goal**: An AI agent can create and modify slides via MCP tool calls and see changes reflected in the browser within 1 second
+**Depends on**: Phase 2
+**Requirements**: MCP-01, MCP-02, MCP-03, MCP-04, LIVE-01, LIVE-02
+**Success Criteria** (what must be TRUE):
+  1. MCP server starts via stdio and responds to tool discovery (list_tools) with valid JSON-RPC
+  2. Agent can create a full presentation with multiple slides using only MCP tool calls
+  3. All stdout is redirected to stderr from MCP entry point (no JSON-RPC corruption)
+  4. Slide changes push browser reload via WebSocket within 1 second
+  5. Browser reconnects automatically with exponential backoff if WebSocket connection drops
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: @tedify/mcp server with 8-10 core tools
+- [ ] 03-02: @tedify/ws WebSocket server with live reload
+
+### Phase 4: Template System & Component Registry
+**Goal**: Users and agents can discover, apply, and create templates and components to build visually rich slides without manual setup
+**Depends on**: Phase 2 (needs slide CRUD for template apply and component usage)
+**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04, TMPL-05, COMP-01, COMP-02, COMP-03, COMP-04, CLI-03
+**Success Criteria** (what must be TRUE):
+  1. User can create parameterized templates with `<<param>>` delimiters and apply them to create new slides
+  2. User can list and browse templates by category, seeing parameter definitions
+  3. 10+ built-in templates ship covering common slide types (title, two-column, browser frame, quote, code, etc.)
+  4. User can register components with name, category, parameters, dependencies, and example usage
+  5. User can search components by keyword and browse by category, viewing parameter definitions and usage examples
+  6. 20-30 curated starter components ship across categories (backgrounds, text animations, 3D, data viz, interactive, layout)
+  7. CLI covers template and component operations (list, search, apply, register)
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: Template system with parameterized definitions and built-in templates
+- [ ] 04-02: Component registry with curated starter library
+- [ ] 04-03: CLI and MCP template/component commands
+
+### Phase 5: Google Slides Embed
+**Goal**: Users can embed Google Slides by URL into Tedify presentations, mixing external and native slides in one deck
+**Depends on**: Phase 2 (needs slide create and generation pipeline)
+**Requirements**: GSLD-01, GSLD-02, GSLD-03, GSLD-04
+**Success Criteria** (what must be TRUE):
+  1. User can embed a Google Slides slide by providing a URL, and the system creates an embed slide
+  2. Embedded slides render live via iframe showing current Google Slides content
+  3. Embedded slides display an embed badge in the overview grid distinguishing them from native slides
+  4. System correctly parses Google Slides URLs to extract presentation ID and optional slide ID
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: Google Slides embed type with URL parsing and iframe generation
+
+### Phase 6: Dashboard UI
+**Goal**: Users can browse, manage, and edit presentations through a visual web interface with drag-and-drop reordering and template/component discovery
+**Depends on**: Phase 3 (WebSocket for live updates), Phase 4 (templates and components to browse)
+**Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05
+**Success Criteria** (what must be TRUE):
+  1. User can browse presentations in a dashboard with card grid, thumbnails, and search
+  2. User can drag-and-drop slides in overview grid to reorder them, with changes persisting to DB and triggering regeneration
+  3. User can browse templates and components in a visual browser panel with previews and parameter info
+  4. User can edit slide content inline with a Markdown editor
+  5. Template-based slides show parameter form fields instead of raw Markdown, with toggle to raw mode
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: Presentation dashboard with card grid and search
+- [ ] 06-02: Slide overview grid with drag-and-drop reordering
+- [ ] 06-03: Inline editor and template/component browser panel
+
+### Phase 7: Cloud Deployment & Slidev Verification
+**Goal**: Tedify runs in the cloud at tedify.app with production Postgres and S3 storage, and all inherited Slidev features are verified working
+**Depends on**: Phase 6 (full application must work locally first)
+**Requirements**: DEPL-02, DEPL-03, SLVD-01, SLVD-02, SLVD-03
+**Success Criteria** (what must be TRUE):
+  1. Application runs in cloud with production Postgres via postgres.js and S3-compatible storage (Cloudflare R2)
+  2. Single-user cloud instance is deployed and accessible at tedify.app
+  3. The same CLI commands and MCP tools work against the cloud deployment
+  4. Presenter mode works with generated slides (speaker notes, slide preview, remote sync)
+  5. Presentations can be exported to PDF via Playwright
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: S3 storage adapter and production Postgres connection
+- [ ] 07-02: Railway deployment pipeline and tedify.app setup
+- [ ] 07-03: Slidev feature verification (presenter mode, PDF export, transitions)
+
+## Progress
+
+**Execution Order:**
+Phases 1 through 7 execute sequentially, with Phases 4 and 5 potentially parallelizable after Phase 2.
+
+Dependency graph:
+- Phase 1 (foundation) -> Phase 2 (pipeline + CLI) -> Phase 3 (MCP + live reload)
+- Phase 2 -> Phase 4 (templates + components)
+- Phase 2 -> Phase 5 (Google Slides embed)
+- Phase 3 + Phase 4 -> Phase 6 (UI)
+- Phase 6 -> Phase 7 (cloud deployment + verification)
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Data Layer & Monorepo Foundation | 0/3 | Not started | - |
+| 2. Generation Pipeline & CLI | 0/2 | Not started | - |
+| 3. MCP Server & Live Reload | 0/2 | Not started | - |
+| 4. Template System & Component Registry | 0/3 | Not started | - |
+| 5. Google Slides Embed | 0/1 | Not started | - |
+| 6. Dashboard UI | 0/3 | Not started | - |
+| 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
+
+---
+
+*Roadmap created: 2026-03-13*
