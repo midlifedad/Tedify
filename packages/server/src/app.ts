@@ -13,6 +13,7 @@
 
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { serveStatic } from '@hono/node-server/serve-static';
 import type { Database, StorageAdapter } from '@tedify/core';
 import { presentationRoutes } from './routes/presentations.js';
 import { slideRoutes } from './routes/slides.js';
@@ -41,6 +42,10 @@ export function createApp(db: Database, storage: StorageAdapter) {
 
   // Health check
   app.get('/api/health', (c) => c.json({ ok: true, version: '0.1.0' }));
+
+  // Dashboard SPA: serve Vite build output from public/ with index.html fallback
+  app.use('/assets/*', serveStatic({ root: './public' }));
+  app.get('*', serveStatic({ root: './public', path: 'index.html' }));
 
   return { app, injectWebSocket, broadcast };
 }
