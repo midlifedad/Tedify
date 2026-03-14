@@ -42,10 +42,10 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### MCP Server
 
-- [ ] **MCP-01**: Agent can perform all slide and presentation operations via MCP tool calls over stdio transport
+- [x] **MCP-01**: Agent can perform all slide and presentation operations via MCP tool calls over stdio transport
 - [ ] **MCP-02**: Agent can discover and apply templates via MCP tool calls
 - [ ] **MCP-03**: Agent can search and query components via MCP tool calls
-- [ ] **MCP-04**: MCP server starts with 8-10 core tools; all stdout redirected to stderr to prevent JSON-RPC corruption
+- [x] **MCP-04**: MCP server starts with 8-10 core tools; all stdout redirected to stderr to prevent JSON-RPC corruption
 
 ### Template System
 
@@ -202,10 +202,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLI-01 | Phase 2 | Complete |
 | CLI-02 | Phase 2 | Complete |
 | CLI-03 | Phase 4 | Pending |
-| MCP-01 | Phase 3 | Pending |
+| MCP-01 | Phase 3 | Complete |
 | MCP-02 | Phase 4 | Pending |
 | MCP-03 | Phase 4 | Pending |
-| MCP-04 | Phase 3 | Pending |
+| MCP-04 | Phase 3 | Complete |
 | TMPL-01 | Phase 4 | Pending |
 | TMPL-02 | Phase 4 | Pending |
 | TMPL-03 | Phase 4 | Pending |
