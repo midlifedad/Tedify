@@ -74,7 +74,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 - [x] **UI-01**: User can browse presentations in a dashboard with card grid, thumbnails, and search
 - [ ] **UI-02**: User can drag-and-drop to reorder slides in overview grid (updates DB positions, triggers regeneration)
-- [ ] **UI-03**: User can browse templates and components in a visual browser panel with previews
+- [x] **UI-03**: User can browse templates and components in a visual browser panel with previews
 - [ ] **UI-04**: User can edit slide content inline with a Markdown editor
 - [ ] **UI-05**: Template-based slides show parameter form fields instead of raw Markdown (with toggle to raw mode)
 
@@ -224,7 +224,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ASSET-01 | Phase 1+2 | Complete |
 | UI-01 | Phase 6 | Pending |
 | UI-02 | Phase 6 | Pending |
-| UI-03 | Phase 6 | Pending |
+| UI-03 | Phase 6 | Complete |
 | UI-04 | Phase 6 | Pending |
 | UI-05 | Phase 6 | Pending |
 | LIVE-01 | Phase 3 | Complete |

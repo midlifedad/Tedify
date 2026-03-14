@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-14T04:37:32Z"
-last_activity: "2026-03-14 -- Plan 06-01 complete: @tedify/dashboard package scaffolded with Vue 3 SPA, API client, WebSocket composable, DashboardView with card grid and search, 282 tests total"
+stopped_at: Completed 06-03-PLAN.md
+last_updated: "2026-03-14T04:44:18Z"
+last_activity: "2026-03-14 -- Plan 06-03 complete: Template & component browser with Hono serveStatic SPA integration, 293 tests total"
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 16
-  completed_plans: 14
-  percent: 87
+  completed_plans: 15
+  percent: 93
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 6 in progress. @tedify/dashboard package scaffolded. 282 tests passing.
+**Current focus:** Phase 6 in progress. Template/component browser and Hono static serving complete. 293 tests passing.
 
 ## Current Position
 
 Phase: 6 of 7 (Dashboard UI) -- IN PROGRESS
-Plan: 1 of 3 in current phase -- COMPLETE
+Plan: 3 of 3 in current phase -- COMPLETE
 Status: Phase 6 In Progress
-Last activity: 2026-03-14 -- Plan 06-01 complete: @tedify/dashboard package scaffolded with Vue 3 SPA, API client, WebSocket composable, DashboardView with card grid and search, 282 tests total
+Last activity: 2026-03-14 -- Plan 06-03 complete: Template & component browser with Hono serveStatic SPA integration, 293 tests total
 
-Progress: [████████░░] 87% (14/16 plans overall, 1/3 in phase)
+Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 4min
-- Total execution time: 61min
+- Total execution time: 64min
 
 **By Phase:**
 
@@ -48,7 +48,7 @@ Progress: [████████░░] 87% (14/16 plans overall, 1/3 in phas
 | 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
 | 4 - Template System & Component Registry | 3/3 | 16min | 5min |
 | 5 - Google Slides Embed | 2/2 | 6min | 3min |
-| 6 - Dashboard UI | 1/3 | 4min | 4min |
+| 6 - Dashboard UI | 3/3 | 7min | 2min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -66,6 +66,7 @@ Progress: [████████░░] 87% (14/16 plans overall, 1/3 in phas
 - 05-01: 2min (2 tasks, 5 files)
 - 05-02: 4min (2 tasks, 11 files)
 - 06-01: 4min (2 tasks, 20 files)
+- 06-03: 3min (2 tasks, 10 files)
 
 ## Accumulated Context
 
@@ -118,6 +119,8 @@ Recent decisions affecting current work:
 - [Phase 05]: [05-02]: HTTP embed route returns 400 (not 500) for invalid URLs since URL parse errors are client errors
 - [Phase 06]: [06-01]: @vitejs/plugin-vue, vue, @vue/test-utils, happy-dom added to root devDeps for pnpm strict hoisting compatibility with Vitest
 - [Phase 06]: [06-01]: environmentMatchGlobs used for happy-dom environment (deprecated but functional in Vitest 3.2)
+- [Phase 06]: [06-03]: serveStatic placed AFTER all /api/* routes and health check to ensure API routes take priority
+- [Phase 06]: [06-03]: Dashboard build and dev scripts added to dashboard package.json (missing from plan 01)
 
 ### Pending Todos
 
@@ -144,8 +147,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T04:37:32Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-03-14T04:44:18Z
+Stopped at: Completed 06-03-PLAN.md
 Resume file: None
 
 ---
