@@ -1,7 +1,7 @@
 /**
  * Verification of modular tool registration and tool count.
  *
- * Ensures createTedifyMcpServer registers exactly 15 tools
+ * Ensures createTedifyMcpServer registers exactly 16 tools
  * with the correct names, and that each registration function
  * can be called independently.
  */
@@ -20,6 +20,7 @@ import {
   registerGenerationTools,
   registerTemplateTools,
   registerComponentTools,
+  registerEmbedTools,
 } from '../tools/index.js';
 import { createTestDb, type TestDb } from '../../../core/src/__tests__/helpers/setup-db.js';
 import { LocalFSAdapter, type Database, type StorageAdapter } from '@tedify/core';
@@ -45,6 +46,7 @@ const EXPECTED_TOOLS = [
   'list_components',
   'search_components',
   'get_component',
+  'create_embed_slide',
 ];
 
 beforeEach(async () => {
@@ -67,11 +69,11 @@ function getToolNames(server: McpServer): string[] {
 }
 
 describe('Tool registration', () => {
-  it('createTedifyMcpServer registers exactly 15 tools', async () => {
+  it('createTedifyMcpServer registers exactly 16 tools', async () => {
     const { server } = await createTedifyMcpServer();
     const names = getToolNames(server);
 
-    expect(names).toHaveLength(15);
+    expect(names).toHaveLength(16);
   });
 
   it('tool names match expected set', async () => {
@@ -133,6 +135,9 @@ describe('Tool registration', () => {
 
     registerComponentTools(server, db, storage);
     expect(getToolNames(server)).toHaveLength(15);
+
+    registerEmbedTools(server, db, storage);
+    expect(getToolNames(server)).toHaveLength(16);
   });
 
   it('registerTemplateTools can be called independently', () => {
@@ -156,6 +161,15 @@ describe('Tool registration', () => {
     expect(names).toContain('get_component');
   });
 
+  it('registerEmbedTools can be called independently', () => {
+    const server = new McpServer({ name: 'test', version: '0.0.1' });
+    registerEmbedTools(server, db, storage);
+
+    const names = getToolNames(server);
+    expect(names).toHaveLength(1);
+    expect(names).toContain('create_embed_slide');
+  });
+
   it('each registration function is a callable export from the tools barrel', async () => {
     const toolsModule = await import('../tools/index.js');
 
@@ -164,5 +178,6 @@ describe('Tool registration', () => {
     expect(typeof toolsModule.registerGenerationTools).toBe('function');
     expect(typeof toolsModule.registerTemplateTools).toBe('function');
     expect(typeof toolsModule.registerComponentTools).toBe('function');
+    expect(typeof toolsModule.registerEmbedTools).toBe('function');
   });
 });

@@ -11,6 +11,7 @@ import { createSlideCommand } from './commands/slide.js';
 import { createServeCommand } from './commands/serve.js';
 import { createTemplateCommand } from './commands/template.js';
 import { createComponentCommand } from './commands/component.js';
+import { createEmbedCommand } from './commands/embed.js';
 
 const program = new Command();
 
@@ -25,6 +26,7 @@ program.addCommand(createPresentationCommand());
 program.addCommand(createSlideCommand());
 program.addCommand(createTemplateCommand());
 program.addCommand(createComponentCommand());
+program.addCommand(createEmbedCommand());
 
 // Register top-level action commands
 program.addCommand(createServeCommand());
