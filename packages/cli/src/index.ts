@@ -8,6 +8,7 @@
 import { Command } from 'commander';
 import { createPresentationCommand } from './commands/presentation.js';
 import { createSlideCommand } from './commands/slide.js';
+import { createServeCommand } from './commands/serve.js';
 
 const program = new Command();
 
@@ -20,6 +21,9 @@ program
 // Register noun commands via modular .addCommand()
 program.addCommand(createPresentationCommand());
 program.addCommand(createSlideCommand());
+
+// Register top-level action commands
+program.addCommand(createServeCommand());
 
 /**
  * Parse CLI arguments and execute the matching command.
