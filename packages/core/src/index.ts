@@ -101,3 +101,7 @@ export {
   getComponentBySlug,
   getComponentDeps,
 } from './operations/components';
+
+// ─── Seed ─────────────────────────────────────────────────────────────────
+
+export { BUILT_IN_TEMPLATES, seedTemplates } from './seed/templates';
