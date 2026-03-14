@@ -36,8 +36,8 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### CLI Interface
 
-- [ ] **CLI-01**: User can perform all slide and presentation operations via CLI commands using noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`)
-- [ ] **CLI-02**: All CLI commands support `--json` flag returning structured JSON with consistent envelope format
+- [x] **CLI-01**: User can perform all slide and presentation operations via CLI commands using noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`)
+- [x] **CLI-02**: All CLI commands support `--json` flag returning structured JSON with consistent envelope format
 - [ ] **CLI-03**: CLI covers template and component operations (list, search, apply, register)
 
 ### MCP Server
@@ -199,8 +199,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-02 | Phase 2 | Complete |
 | GEN-03 | Phase 2 | Complete |
 | GEN-04 | Phase 2 | Complete |
-| CLI-01 | Phase 2 | Pending |
-| CLI-02 | Phase 2 | Pending |
+| CLI-01 | Phase 2 | Complete |
+| CLI-02 | Phase 2 | Complete |
 | CLI-03 | Phase 4 | Pending |
 | MCP-01 | Phase 3 | Pending |
 | MCP-02 | Phase 3 | Pending |

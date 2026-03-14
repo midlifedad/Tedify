@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-14T01:45:42Z"
-last_activity: "2026-03-14 -- Plan 02-01 complete: generateManifest with 8 tests (68 total)"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-14T02:00:32Z"
+last_activity: "2026-03-14 -- Plan 02-02 complete: @tedify/cli with 14 noun-verb commands, 83 tests total"
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 3
-  completed_plans: 4
-  percent: 33
+  completed_plans: 5
+  percent: 67
 ---
 
 # Project State
@@ -21,36 +21,37 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 2 in progress. Plan 02-01 (generation pipeline) complete, Plan 02-02 (CLI) next.
+**Current focus:** Phase 2 in progress. Plans 02-01 (generation pipeline) and 02-02 (CLI) complete, Plan 02-03 (serve) next.
 
 ## Current Position
 
 Phase: 2 of 7 (Generation Pipeline & CLI) -- IN PROGRESS
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-14 -- Plan 02-01 complete: generateManifest with 8 tests (68 total)
+Last activity: 2026-03-14 -- Plan 02-02 complete: @tedify/cli with 14 noun-verb commands, 83 tests total
 
-Progress: [███-------] 33% (1/3 plans in phase)
+Progress: [██████----] 67% (2/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 3min
-- Total execution time: 12min
+- Total plans completed: 5
+- Average duration: 5min
+- Total execution time: 23min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - Data Layer | 3/3 | 10min | 3min |
-| 2 - Generation Pipeline & CLI | 1/3 | 2min | 2min |
+| 2 - Generation Pipeline & CLI | 2/3 | 13min | 7min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
 - 01-02: 3min (2 tasks, 10 files)
 - 01-03: 4min (2 tasks, 6 files)
 - 02-01: 2min (2 tasks, 3 files)
+- 02-02: 11min (2 tasks, 11 files)
 
 *Updated after each plan completion*
 
@@ -74,6 +75,9 @@ Recent decisions affecting current work:
 - [01-03]: createPresentation uses insert-then-update to get UUID before building directoryPath
 - [02-01]: Manifest src: entries contain ONLY src: path -- no inline frontmatter (avoids Slidev merge priority override)
 - [02-01]: Generation functions follow same DI pattern as operations: (db, storage, id) args
+- [02-02]: setContext() injection pattern for tests avoids drizzle-kit/api CJS compatibility issues in Vite
+- [02-02]: Vite alias resolves @tedify/core to source TypeScript (no build needed for dev/test)
+- [02-02]: Slide delete captures presentationId before deletion to enable manifest regeneration
 
 ### Pending Todos
 
@@ -101,7 +105,7 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: Completed 02-01-PLAN.md
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
 
 ---
