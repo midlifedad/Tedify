@@ -9,6 +9,8 @@ import { Command } from 'commander';
 import { createPresentationCommand } from './commands/presentation.js';
 import { createSlideCommand } from './commands/slide.js';
 import { createServeCommand } from './commands/serve.js';
+import { createTemplateCommand } from './commands/template.js';
+import { createComponentCommand } from './commands/component.js';
 
 const program = new Command();
 
@@ -21,6 +23,8 @@ program
 // Register noun commands via modular .addCommand()
 program.addCommand(createPresentationCommand());
 program.addCommand(createSlideCommand());
+program.addCommand(createTemplateCommand());
+program.addCommand(createComponentCommand());
 
 // Register top-level action commands
 program.addCommand(createServeCommand());
