@@ -34,6 +34,9 @@ export type {
   UpdateSlideInput,
   SlideRow,
   SlideWithContent,
+  TemplateParameter,
+  CreateTemplateInput,
+  TemplateRow,
 } from './types';
 
 // ─── Storage ───────────────────────────────────────────────────────────────
@@ -65,6 +68,15 @@ export {
   duplicateSlide,
   listSlides,
 } from './operations/slides';
+
+// ─── Operations: Templates ───────────────────────────────────────────────
+
+export {
+  createTemplate,
+  listTemplates,
+  getTemplate,
+  applyTemplate,
+} from './operations/templates';
 
 // ─── Generation ─────────────────────────────────────────────────────────
 
