@@ -382,6 +382,100 @@ describe('POST /api/generate/:presentationId', () => {
   });
 });
 
+// ─── Embeds ───────────────────────────────────────────────────────────────
+
+describe('POST /api/embeds', () => {
+  it('creates an embed slide and returns 201', async () => {
+    const presRes = await app.request('/api/presentations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Embed Deck' }),
+    });
+    const { data: pres } = await presRes.json();
+
+    const res = await app.request('/api/embeds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        presentationId: pres.id,
+        url: 'https://docs.google.com/presentation/d/ABC123/edit',
+      }),
+    });
+    expect(res.status).toBe(201);
+    const body = await res.json();
+    expect(body.ok).toBe(true);
+    expect(body.data.slideType).toBe('embed');
+    expect(body.data.embedSource).toBeDefined();
+  });
+
+  it('passes optional title and position', async () => {
+    const presRes = await app.request('/api/presentations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Embed Opts Deck' }),
+    });
+    const { data: pres } = await presRes.json();
+
+    const res = await app.request('/api/embeds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        presentationId: pres.id,
+        url: 'https://docs.google.com/presentation/d/ABC123/edit',
+        title: 'My Embedded Slides',
+        position: 0,
+      }),
+    });
+    expect(res.status).toBe(201);
+    const body = await res.json();
+    expect(body.data.title).toBe('My Embedded Slides');
+    expect(body.data.position).toBe(0);
+  });
+
+  it('returns 400 for invalid URL', async () => {
+    const presRes = await app.request('/api/presentations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Invalid Embed Deck' }),
+    });
+    const { data: pres } = await presRes.json();
+
+    const res = await app.request('/api/embeds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        presentationId: pres.id,
+        url: 'https://example.com/not-google-slides',
+      }),
+    });
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.ok).toBe(false);
+    expect(body.error).toContain('Not a valid Google Slides URL');
+  });
+
+  it('auto-regenerates manifest after embed creation', async () => {
+    const presRes = await app.request('/api/presentations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Embed Manifest Deck' }),
+    });
+    const { data: pres } = await presRes.json();
+
+    await app.request('/api/embeds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        presentationId: pres.id,
+        url: 'https://docs.google.com/presentation/d/ABC123/edit',
+      }),
+    });
+
+    const manifestExists = await storage.exists(pres.id, 'slides.md');
+    expect(manifestExists).toBe(true);
+  });
+});
+
 // ─── End-to-End Flow ───────────────────────────────────────────────────────
 
 describe('End-to-end flow', () => {
