@@ -93,7 +93,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Deployment
 
-- [ ] **DEPL-01**: Application runs locally with PGLite (embedded Postgres in WASM) and filesystem storage
+- [x] **DEPL-01**: Application runs locally with PGLite (embedded Postgres in WASM) and filesystem storage
 - [ ] **DEPL-02**: Application runs in cloud with production Postgres and S3-compatible object storage (Cloudflare R2)
 - [ ] **DEPL-03**: Single-user cloud instance deployed and accessible at tedify.app
 
@@ -229,7 +229,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-05 | Phase 6 | Pending |
 | LIVE-01 | Phase 3 | Pending |
 | LIVE-02 | Phase 3 | Pending |
-| DEPL-01 | Phase 1 | Pending |
+| DEPL-01 | Phase 1 | Complete |
 | DEPL-02 | Phase 7 | Pending |
 | DEPL-03 | Phase 7 | Pending |
 | SLVD-01 | Phase 7 | Pending |
