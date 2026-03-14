@@ -105,3 +105,4 @@ export {
 // ─── Seed ─────────────────────────────────────────────────────────────────
 
 export { BUILT_IN_TEMPLATES, seedTemplates } from './seed/templates';
+export { CURATED_COMPONENTS, seedComponents } from './seed/components';
