@@ -97,3 +97,27 @@ export interface CreateComponentInput {
 }
 
 export type ComponentRow = InferSelectModel<typeof components>;
+
+// ─── Embed types ──────────────────────────────────────────────────────────
+
+export interface ParsedGoogleSlidesUrl {
+  presentationId: string;
+  slideId?: string;
+  isPublished: boolean;
+}
+
+export interface EmbedSource {
+  provider: 'google-slides';
+  presentationId: string;
+  slideId?: string;
+  isPublished: boolean;
+  originalUrl: string;
+  embedUrl: string;
+}
+
+export interface CreateEmbedSlideInput {
+  presentationId: string;
+  url: string;
+  title?: string;
+  position?: number;
+}
