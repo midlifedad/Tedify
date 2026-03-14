@@ -1,0 +1,26 @@
+{
+  "name": "@tedify/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "tedify": "./src/bin.ts"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "@tedify/source": "./src/index.ts",
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tedify/core": "workspace:*",
+    "commander": "^14.0.0",
+    "picocolors": "^1.1.0"
+  }
+}

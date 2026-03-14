@@ -1,0 +1,29 @@
+/**
+ * @tedify/cli - Command-line interface for Tedify presentation platform.
+ *
+ * Uses Commander.js with modular command registration via .addCommand().
+ * Supports --json flag for structured JSON output envelope.
+ */
+
+import { Command } from 'commander';
+import { createPresentationCommand } from './commands/presentation.js';
+
+const program = new Command();
+
+program
+  .name('tedify')
+  .description('AI-powered presentation creation and management')
+  .version('0.1.0')
+  .option('--json', 'Output as structured JSON');
+
+// Register noun commands via modular .addCommand()
+program.addCommand(createPresentationCommand());
+
+/**
+ * Parse CLI arguments and execute the matching command.
+ */
+export async function run(): Promise<void> {
+  await program.parseAsync(process.argv);
+}
+
+export { program };
