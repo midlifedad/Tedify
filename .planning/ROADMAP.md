@@ -34,11 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Per-slide file architecture is proven: creating a slide writes an individual .md file, and the DB tracks ordering
   6. Canonical asset URL scheme (`/@tedify-assets/`) is defined in StorageAdapter and used for all asset references
   7. Slidev version pinned at ~52.12.0 in package.json with documented upgrade process
-**Plans:** 1/3 plans executed
+**Plans:** 2/3 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md -- pnpm monorepo scaffolding, ESM config, Vitest, @tedify/core skeleton
-- [ ] 01-02-PLAN.md -- Drizzle schema (5 tables), PGLite connection factory, StorageAdapter + LocalFS
+- [x] 01-02-PLAN.md -- Drizzle schema (5 tables), PGLite connection factory, StorageAdapter + LocalFS
 - [ ] 01-03-PLAN.md -- Presentation CRUD (7 ops) and Slide CRUD (7 ops) with full test coverage
 
 ### Phase 2: Generation Pipeline & CLI
@@ -163,7 +163,7 @@ Dependency graph:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Layer & Monorepo Foundation | 1/3 | In Progress|  |
+| 1. Data Layer & Monorepo Foundation | 2/3 | In Progress|  |
 | 2. Generation Pipeline & CLI | 0/3 | Not started | - |
 | 3. MCP Server, Live Reload & HTTP API | 0/3 | Not started | - |
 | 4. Template System & Component Registry | 0/3 | Not started | - |

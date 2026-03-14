@@ -84,7 +84,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Asset Management
 
-- [ ] **ASSET-01**: Asset URLs use a canonical scheme (`/@tedify-assets/`) that resolves correctly in both local filesystem and cloud S3 modes
+- [x] **ASSET-01**: Asset URLs use a canonical scheme (`/@tedify-assets/`) that resolves correctly in both local filesystem and cloud S3 modes
 
 ### Live Reload
 
@@ -221,7 +221,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GSLD-03 | Phase 5 | Pending |
 | GSLD-04 | Phase 5 | Pending |
 | API-01 | Phase 3 | Pending |
-| ASSET-01 | Phase 1+2 | Pending |
+| ASSET-01 | Phase 1+2 | Complete |
 | UI-01 | Phase 6 | Pending |
 | UI-02 | Phase 6 | Pending |
 | UI-03 | Phase 6 | Pending |

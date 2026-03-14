@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Roadmap created, ready for Phase 1 planning
-last_updated: "2026-03-14T01:02:00.908Z"
-last_activity: 2026-03-13 -- Gap analysis review completed, requirements expanded to 54, roadmap updated
+status: executing
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-14T01:08:00Z"
+last_activity: 2026-03-14 -- Plan 01-02 complete: Drizzle schema, PGLite connection, StorageAdapter, test infrastructure
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 33
+  completed_plans: 2
+  percent: 67
 ---
 
 # Project State
@@ -26,27 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 ## Current Position
 
 Phase: 1 of 7 (Data Layer & Monorepo Foundation)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-14 -- Plan 01-01 complete: pnpm monorepo scaffolding with @tedify/core skeleton
+Last activity: 2026-03-14 -- Plan 01-02 complete: Drizzle schema, PGLite connection, StorageAdapter, test infrastructure
 
-Progress: [███░░░░░░░] 33% (1/3 plans in phase)
+Progress: [██████░░░░] 67% (2/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 2
 - Average duration: 3min
-- Total execution time: 3min
+- Total execution time: 6min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 - Data Layer | 1/3 | 3min | 3min |
+| 1 - Data Layer | 2/3 | 6min | 3min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
+- 01-02: 3min (2 tasks, 10 files)
 
 *Updated after each plan completion*
 
@@ -63,6 +64,8 @@ Recent decisions affecting current work:
 - [Research]: MCP stdout must redirect to stderr from line 1 -- prevents JSON-RPC corruption
 - [01-01]: Used vitest@3.2 (latest stable v3) since vitest@4.0 not yet available
 - [01-01]: Live-types pattern resolves via Vitest custom conditions, not raw node --eval (pnpm strict hoisting)
+- [01-02]: pushSchema from drizzle-kit/api works correctly for test DB setup; raw SQL fallback included for resilience
+- [01-02]: Column helpers are functions (not constants) to avoid shared Drizzle column references across tables
 
 ### Pending Todos
 
@@ -90,7 +93,7 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: Completed 01-01-PLAN.md
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
 
 ---
