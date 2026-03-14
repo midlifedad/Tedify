@@ -44,6 +44,8 @@ export type {
 export type { StorageAdapter } from './storage/adapter';
 export { ASSET_URL_PREFIX } from './storage/adapter';
 export { LocalFSAdapter } from './storage/local-fs';
+export { S3Adapter } from './storage/s3';
+export type { S3AdapterConfig } from './storage/s3';
 
 // ─── Operations: Presentations ────────────────────────────────────────────
 

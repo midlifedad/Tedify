@@ -9,29 +9,35 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // ── Mock postgres driver ─────────────────────────────────────────────────
+// vi.mock factories are hoisted -- cannot reference top-level variables.
+// Use vi.fn() inline and retrieve mock references via dynamic import.
 
-const mockPostgresClient = { end: vi.fn() };
-const mockPostgres = vi.fn().mockReturnValue(mockPostgresClient);
+vi.mock('postgres', () => {
+  const client = { end: vi.fn() };
+  const postgresFn = vi.fn().mockReturnValue(client);
+  return { default: postgresFn };
+});
 
-vi.mock('postgres', () => ({
-  default: mockPostgres,
-}));
-
-// ── Mock drizzle-orm/postgres-js ─────────────────────────────────────────
-
-const mockDrizzleInstance = { query: {}, select: vi.fn() };
-const mockDrizzle = vi.fn().mockReturnValue(mockDrizzleInstance);
-
-vi.mock('drizzle-orm/postgres-js', () => ({
-  drizzle: mockDrizzle,
-}));
+vi.mock('drizzle-orm/postgres-js', () => {
+  const instance = { query: {}, select: vi.fn() };
+  const drizzleFn = vi.fn().mockReturnValue(instance);
+  return { drizzle: drizzleFn };
+});
 
 // Import after mocks
 import { createDatabase } from '../connection';
 
 describe('createDatabase (cloud mode)', () => {
-  beforeEach(() => {
+  let mockPostgres: ReturnType<typeof vi.fn>;
+  let mockDrizzle: ReturnType<typeof vi.fn>;
+
+  beforeEach(async () => {
     vi.clearAllMocks();
+    // Retrieve mock references via dynamic import
+    const pgModule = await import('postgres');
+    mockPostgres = pgModule.default as unknown as ReturnType<typeof vi.fn>;
+    const drizzleModule = await import('drizzle-orm/postgres-js');
+    mockDrizzle = drizzleModule.drizzle as unknown as ReturnType<typeof vi.fn>;
   });
 
   it('creates a Drizzle instance with postgres.js driver', () => {
@@ -52,9 +58,7 @@ describe('createDatabase (cloud mode)', () => {
   });
 
   it('still works in local mode (regression)', () => {
-    // Local mode uses PGLite -- we just verify it doesn't throw
-    // (PGLite is not mocked, so this will actually try to create a PGLite instance)
-    // We test that the local path doesn't call postgres
+    // Local mode uses PGLite -- verify it doesn't call postgres
     const tmpDir = `/tmp/tedify-test-cloud-conn-${Date.now()}`;
     const db = createDatabase({ mode: 'local', dataDir: tmpDir });
     expect(db).toBeDefined();

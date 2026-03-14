@@ -7,11 +7,13 @@
 
 import fs from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
-import { drizzle } from 'drizzle-orm/pglite';
+import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
+import { drizzle as drizzlePostgres } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
 import * as schema from './schema';
 
 /** Drizzle database instance type with full schema */
-export type Database = ReturnType<typeof drizzle<typeof schema>>;
+export type Database = ReturnType<typeof drizzlePglite<typeof schema>>;
 
 export interface DatabaseConfig {
   mode: 'local' | 'cloud';
@@ -25,7 +27,7 @@ export interface DatabaseConfig {
  * Create a Drizzle database instance.
  *
  * Local mode: PGLite with filesystem persistence.
- * Cloud mode: Not implemented yet (Phase 7).
+ * Cloud mode: Postgres via postgres.js driver (for Neon, Supabase, etc.).
  */
 export function createDatabase(config: DatabaseConfig): Database {
   if (config.mode === 'local') {
@@ -35,13 +37,16 @@ export function createDatabase(config: DatabaseConfig): Database {
     fs.mkdirSync(dataDir, { recursive: true });
 
     const client = new PGlite(dataDir);
-    return drizzle({ client, schema });
+    return drizzlePglite({ client, schema });
   }
 
-  // Cloud mode (Phase 7):
-  // import { drizzle } from 'drizzle-orm/postgres-js';
-  // import postgres from 'postgres';
-  // const client = postgres(config.url!);
-  // return drizzle({ client, schema });
-  throw new Error('Cloud mode not implemented yet');
+  // Cloud mode: postgres.js driver
+  if (!config.url) {
+    throw new Error('Cloud mode requires a database URL');
+  }
+
+  const client = postgres(config.url, { ssl: 'prefer' });
+  // Type assertion at factory boundary -- Drizzle query builder API is
+  // identical across drivers, but TypeScript infers different return types.
+  return drizzlePostgres({ client, schema }) as unknown as Database;
 }
