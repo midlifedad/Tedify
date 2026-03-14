@@ -14,6 +14,9 @@ Requirements for MVP release. Each maps to roadmap phases.
 - [ ] **PRES-03**: User can archive a presentation to remove it from the active list
 - [ ] **PRES-04**: User can search presentations by title
 - [ ] **PRES-05**: User can delete a presentation and all its slides
+- [ ] **PRES-06**: User can view a single presentation's details (title, description, theme, slide count, dates)
+- [ ] **PRES-07**: User can update a presentation's title, description, or theme
+- [ ] **PRES-08**: User can start a dev server for a presentation via `tedify serve <id>` to view it in a browser
 
 ### Slide Operations
 
@@ -29,6 +32,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 - [ ] **GEN-01**: Per-slide Markdown files are composed into a single slides.md in database-defined order for Slidev rendering
 - [ ] **GEN-02**: Slide changes trigger slides.md regeneration without infinite HMR loop (write-lock + content hash)
 - [ ] **GEN-03**: Generation completes in under 50ms for a 50-slide presentation
+- [ ] **GEN-04**: Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) for Slidev rendering
 
 ### CLI Interface
 
@@ -57,6 +61,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 - [ ] **COMP-02**: User can search components by keyword and browse by category
 - [ ] **COMP-03**: User can view component details including parameter definitions and example usage
 - [ ] **COMP-04**: 20-30 curated starter components ship with MVP across categories (backgrounds, text animations, 3D, data viz, interactive, layout)
+- [ ] **COMP-05**: User can install a component's dependencies into the presentation project
 
 ### Google Slides Embed
 
@@ -72,6 +77,14 @@ Requirements for MVP release. Each maps to roadmap phases.
 - [ ] **UI-03**: User can browse templates and components in a visual browser panel with previews
 - [ ] **UI-04**: User can edit slide content inline with a Markdown editor
 - [ ] **UI-05**: Template-based slides show parameter form fields instead of raw Markdown (with toggle to raw mode)
+
+### HTTP API
+
+- [ ] **API-01**: UI communicates with @tedify/core via HTTP API endpoints for all CRUD operations (works identically in local and cloud modes)
+
+### Asset Management
+
+- [ ] **ASSET-01**: Asset URLs use a canonical scheme (`/@tedify-assets/`) that resolves correctly in both local filesystem and cloud S3 modes
 
 ### Live Reload
 
@@ -144,6 +157,23 @@ These are not user-facing requirements but critical implementation decisions val
 | StorageAdapter interface | LocalFS and S3 implementations. All file I/O is mode-agnostic. |
 | MCP stdout → stderr redirection | All `console.log` redirected to stderr from line 1 of MCP entry point. Prevents JSON-RPC protocol corruption. |
 | UnoCSS (not TailwindCSS) | Slidev bundles UnoCSS. Installing Tailwind separately causes conflicts. Use `@unocss/preset-wind3` for Tailwind-compatible utilities. |
+| HTTP API for UI transport | UI communicates with @tedify/core via HTTP endpoints, not direct imports. Same transport in local and cloud modes. |
+| Canonical asset URL scheme | `/@tedify-assets/` prefix rewritten at generation time. Local resolves to filesystem, cloud resolves to S3/R2. Designed in Phase 1, enforced in Phase 2. |
+| Modular CLI/MCP registration | CLI commands and MCP tools use registration patterns (not hard-coded lists) so Phases 4 and 5 can extend without merge conflicts. |
+
+## Spec Deviations
+
+Changes from the original MVP specification, with rationale.
+
+| Spec Feature | Change | Rationale |
+|-------------|--------|-----------|
+| SQLite for local mode | Replaced with PGLite | Drizzle ORM's `sqliteTable` and `pgTable` are incompatible APIs. PGLite eliminates dual-dialect problem. (Research: PITFALLS.md #1) |
+| 25-35 MCP tools | Reduced to 8-10 initial tools | LLMs confuse overlapping tool names. Start minimal, expand as needed. (Research: PITFALLS.md #8) |
+| `{{param}}` template syntax | Changed to `<<param>>` | Vue interprets `{{ }}` as reactive bindings, causing silent render failures. (Research: PITFALLS.md #3) |
+| Save-as-template in MVP | Deferred to v2 (TMPL-V2-01) | Templates can be manually created in MVP. Save-as-template adds complexity before the system is proven. |
+| Cloud deployment "from day one" | Architecture is cloud-ready from Phase 1 (PGLite = same Postgres dialect), actual deployment in Phase 7 | PGLite decision means the code is cloud-compatible from Phase 1 even though tedify.app deployment happens last. |
+| WebSocket latency "200ms" | Relaxed to "within 1 second" (LIVE-01) | 200ms is aspirational; 1 second is the user-perceivable threshold. Actual implementation will likely be faster. |
+| Turso as cloud option | Dropped; Postgres only | Postgres is safer for single-instance MVP. Turso excels at edge/read-heavy workloads not applicable here. |
 
 ## Traceability
 
@@ -156,6 +186,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRES-03 | Phase 1 | Pending |
 | PRES-04 | Phase 1 | Pending |
 | PRES-05 | Phase 1 | Pending |
+| PRES-06 | Phase 1 | Pending |
+| PRES-07 | Phase 1 | Pending |
+| PRES-08 | Phase 2 | Pending |
 | SLIDE-01 | Phase 1 | Pending |
 | SLIDE-02 | Phase 1 | Pending |
 | SLIDE-03 | Phase 1 | Pending |
@@ -165,6 +198,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-01 | Phase 2 | Pending |
 | GEN-02 | Phase 2 | Pending |
 | GEN-03 | Phase 2 | Pending |
+| GEN-04 | Phase 2 | Pending |
 | CLI-01 | Phase 2 | Pending |
 | CLI-02 | Phase 2 | Pending |
 | CLI-03 | Phase 4 | Pending |
@@ -181,10 +215,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMP-02 | Phase 4 | Pending |
 | COMP-03 | Phase 4 | Pending |
 | COMP-04 | Phase 4 | Pending |
+| COMP-05 | Phase 4 | Pending |
 | GSLD-01 | Phase 5 | Pending |
 | GSLD-02 | Phase 5 | Pending |
 | GSLD-03 | Phase 5 | Pending |
 | GSLD-04 | Phase 5 | Pending |
+| API-01 | Phase 3 | Pending |
+| ASSET-01 | Phase 1+2 | Pending |
 | UI-01 | Phase 6 | Pending |
 | UI-02 | Phase 6 | Pending |
 | UI-03 | Phase 6 | Pending |
@@ -200,10 +237,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SLVD-03 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 47 total
-- Mapped to phases: 47
+- v1 requirements: 54 total
+- Mapped to phases: 54
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 -- traceability updated with phase mappings*
+*Last updated: 2026-03-13 after gap analysis review*

@@ -25,13 +25,15 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### Phase 1: Data Layer & Monorepo Foundation
 **Goal**: A working data layer where presentations and slides can be created, read, updated, and deleted through code, with files stored via a mode-agnostic storage adapter
 **Depends on**: Nothing (first phase)
-**Requirements**: PRES-01, PRES-02, PRES-03, PRES-04, PRES-05, SLIDE-01, SLIDE-02, SLIDE-03, SLIDE-04, SLIDE-05, SLIDE-06, DEPL-01
+**Requirements**: PRES-01, PRES-02, PRES-03, PRES-04, PRES-05, PRES-06, PRES-07, SLIDE-01, SLIDE-02, SLIDE-03, SLIDE-04, SLIDE-05, SLIDE-06, DEPL-01, ASSET-01
 **Success Criteria** (what must be TRUE):
   1. pnpm monorepo builds with ESM throughout and cross-package imports work correctly
   2. PGLite-backed Drizzle schema creates all tables (presentations, slides, templates, components, assets) with migrations
-  3. Presentation and slide CRUD operations work via @tedify/core function calls with test coverage
+  3. Presentation CRUD (create, list, get, update, search, archive, delete) and slide CRUD (create, read, update, delete, reorder, duplicate) work via @tedify/core function calls with test coverage
   4. StorageAdapter interface exists with a working LocalFS implementation that reads/writes slide Markdown files
   5. Per-slide file architecture is proven: creating a slide writes an individual .md file, and the DB tracks ordering
+  6. Canonical asset URL scheme (`/@tedify-assets/`) is defined in StorageAdapter and used for all asset references
+  7. Slidev version pinned at ~52.12.0 in package.json with documented upgrade process
 **Plans**: TBD
 
 Plans:
@@ -42,39 +44,46 @@ Plans:
 ### Phase 2: Generation Pipeline & CLI
 **Goal**: A user can perform all presentation and slide operations via CLI, and per-slide files compose into a valid slides.md for Slidev rendering
 **Depends on**: Phase 1
-**Requirements**: GEN-01, GEN-02, GEN-03, CLI-01, CLI-02
+**Requirements**: GEN-01, GEN-02, GEN-03, GEN-04, CLI-01, CLI-02, PRES-08, ASSET-01
 **Success Criteria** (what must be TRUE):
   1. Per-slide Markdown files compose into a single slides.md in database-defined order with correct `---` separators
-  2. Generation completes in under 50ms for a 50-slide presentation
-  3. Slide changes trigger regeneration without infinite HMR loop (write-lock + content hash or `src` import)
-  4. CLI commands follow noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`) for all slide and presentation operations
-  5. All CLI commands support `--json` flag returning structured JSON with consistent envelope format
+  2. Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) — verified with a test slide using Slidev-specific frontmatter
+  3. Generation completes in under 50ms for a 50-slide presentation
+  4. Slide changes trigger regeneration without infinite HMR loop (write-lock + content hash or `src` import)
+  5. CLI commands follow noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`) for all slide and presentation operations, using modular command registration for extensibility
+  6. All CLI commands support `--json` flag returning structured JSON with consistent envelope format
+  7. `tedify serve <id>` starts Slidev dev server pointing at the correct presentation directory
+  8. Asset URLs in generated slides.md use the canonical `/@tedify-assets/` scheme from the StorageAdapter
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: slides.md generation pipeline with loop prevention
-- [ ] 02-02: @tedify/cli with presentation and slide commands
+- [ ] 02-01: slides.md generation pipeline with loop prevention and frontmatter preservation
+- [ ] 02-02: @tedify/cli with presentation and slide commands (modular registration)
+- [ ] 02-03: `tedify serve` command with Slidev dev server integration
 
 ### Phase 3: MCP Server & Live Reload
 **Goal**: An AI agent can create and modify slides via MCP tool calls and see changes reflected in the browser within 1 second
 **Depends on**: Phase 2
-**Requirements**: MCP-01, MCP-02, MCP-03, MCP-04, LIVE-01, LIVE-02
+**Requirements**: MCP-01, MCP-02, MCP-03, MCP-04, LIVE-01, LIVE-02, API-01
 **Success Criteria** (what must be TRUE):
   1. MCP server starts via stdio and responds to tool discovery (list_tools) with valid JSON-RPC
   2. Agent can create a full presentation with multiple slides using only MCP tool calls
   3. All stdout is redirected to stderr from MCP entry point (no JSON-RPC corruption)
-  4. Slide changes push browser reload via WebSocket within 1 second
-  5. Browser reconnects automatically with exponential backoff if WebSocket connection drops
+  4. MCP server uses modular tool registration (not hard-coded list) so Phases 4 and 5 can extend it
+  5. Slide changes push browser reload via WebSocket within 1 second
+  6. Browser reconnects automatically with exponential backoff if WebSocket connection drops
+  7. HTTP API server exposes all @tedify/core operations as REST endpoints (used by UI in both local and cloud modes)
 **Plans**: TBD
 
 Plans:
-- [ ] 03-01: @tedify/mcp server with 8-10 core tools
+- [ ] 03-01: @tedify/mcp server with 8-10 core tools (modular registration)
 - [ ] 03-02: @tedify/ws WebSocket server with live reload
+- [ ] 03-03: HTTP API server for UI communication
 
 ### Phase 4: Template System & Component Registry
 **Goal**: Users and agents can discover, apply, and create templates and components to build visually rich slides without manual setup
 **Depends on**: Phase 2 (needs slide CRUD for template apply and component usage)
-**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04, TMPL-05, COMP-01, COMP-02, COMP-03, COMP-04, CLI-03
+**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04, TMPL-05, COMP-01, COMP-02, COMP-03, COMP-04, COMP-05, CLI-03
 **Success Criteria** (what must be TRUE):
   1. User can create parameterized templates with `<<param>>` delimiters and apply them to create new slides
   2. User can list and browse templates by category, seeing parameter definitions
@@ -106,7 +115,7 @@ Plans:
 
 ### Phase 6: Dashboard UI
 **Goal**: Users can browse, manage, and edit presentations through a visual web interface with drag-and-drop reordering and template/component discovery
-**Depends on**: Phase 3 (WebSocket for live updates), Phase 4 (templates and components to browse)
+**Depends on**: Phase 3 (WebSocket + HTTP API for live updates and data), Phase 4 (templates and components to browse), Phase 5 (embed slides need badge rendering)
 **Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05
 **Success Criteria** (what must be TRUE):
   1. User can browse presentations in a dashboard with card grid, thumbnails, and search
@@ -128,9 +137,11 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Application runs in cloud with production Postgres via postgres.js and S3-compatible storage (Cloudflare R2)
   2. Single-user cloud instance is deployed and accessible at tedify.app
-  3. The same CLI commands and MCP tools work against the cloud deployment
-  4. Presenter mode works with generated slides (speaker notes, slide preview, remote sync)
-  5. Presentations can be exported to PDF via Playwright
+  3. The same CLI commands, MCP tools, and UI dashboard work against the cloud deployment
+  4. Asset URL scheme (`/@tedify-assets/`) resolves correctly to S3/R2 in cloud mode
+  5. CSP headers configured for Google Slides embeds (`frame-src https://docs.google.com`)
+  6. Presenter mode works with generated slides (speaker notes, slide preview, remote sync)
+  7. Presentations can be exported to PDF via Playwright
 **Plans**: TBD
 
 Plans:
@@ -144,17 +155,17 @@ Plans:
 Phases 1 through 7 execute sequentially, with Phases 4 and 5 potentially parallelizable after Phase 2.
 
 Dependency graph:
-- Phase 1 (foundation) -> Phase 2 (pipeline + CLI) -> Phase 3 (MCP + live reload)
+- Phase 1 (foundation) -> Phase 2 (pipeline + CLI) -> Phase 3 (MCP + live reload + HTTP API)
 - Phase 2 -> Phase 4 (templates + components)
 - Phase 2 -> Phase 5 (Google Slides embed)
-- Phase 3 + Phase 4 -> Phase 6 (UI)
+- Phase 3 + Phase 4 + Phase 5 -> Phase 6 (UI)
 - Phase 6 -> Phase 7 (cloud deployment + verification)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Layer & Monorepo Foundation | 0/3 | Not started | - |
-| 2. Generation Pipeline & CLI | 0/2 | Not started | - |
-| 3. MCP Server & Live Reload | 0/2 | Not started | - |
+| 2. Generation Pipeline & CLI | 0/3 | Not started | - |
+| 3. MCP Server, Live Reload & HTTP API | 0/3 | Not started | - |
 | 4. Template System & Component Registry | 0/3 | Not started | - |
 | 5. Google Slides Embed | 0/1 | Not started | - |
 | 6. Dashboard UI | 0/3 | Not started | - |

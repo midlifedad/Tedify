@@ -12,9 +12,9 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 Phase: 1 of 7 (Data Layer & Monorepo Foundation)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-03-13 -- Roadmap created with 7 phases, 47 requirements mapped
+Last activity: 2026-03-13 -- Gap analysis review completed, requirements expanded to 54, roadmap updated
 
-Progress: [░░░░░░░░░░] 0% (0/17 plans)
+Progress: [░░░░░░░░░░] 0% (0/19 plans)
 
 ## Performance Metrics
 
@@ -54,6 +54,20 @@ None.
 
 - Phase 4: Inspira UI + UnoCSS compatibility is empirically unvalidated. Must test 2-3 representative components before finalizing the 20-30 starter set.
 - Phase 2: Slidev's native `--- src: ./slides/001.md ---` import syntax may eliminate need for file concatenation. Prototype before committing to write-lock approach.
+
+### Resolved by Gap Analysis (2026-03-13)
+
+Issues found by 3-agent review (integration checker, spec compliance, goal-backward architecture):
+
+- **RESOLVED: HTTP API layer added to Phase 3** — UI needs HTTP transport to reach @tedify/core, especially in cloud mode. Plan 03-03 added.
+- **RESOLVED: Asset URL scheme assigned to Phase 1+2** — Canonical `/@tedify-assets/` scheme designed in StorageAdapter (Phase 1), enforced in generation pipeline (Phase 2). Prevents retroactive path rewriting.
+- **RESOLVED: `tedify serve` command added to Phase 2** — Slidev dev server orchestration was unspecified. Plan 02-03 added.
+- **RESOLVED: Frontmatter preservation added to Phase 2 success criteria** — Generation pipeline must preserve per-slide frontmatter for Slidev features (transitions, layouts, clicks) to work.
+- **RESOLVED: Phase 5 added as Phase 6 dependency** — UI needs embed badge rendering from Phase 5.
+- **RESOLVED: Missing requirements added** — PRES-06 (get), PRES-07 (update), PRES-08 (serve), GEN-04 (frontmatter), COMP-05 (install), API-01 (HTTP API), ASSET-01 (asset URLs).
+- **RESOLVED: PROJECT.md SQLite references updated to PGLite** — Stale references from pre-research era corrected.
+- **RESOLVED: Spec deviations documented in REQUIREMENTS.md** — SQLite→PGLite, 25-35→8-10 MCP tools, save-as-template deferred, cloud timing change, WebSocket latency relaxed.
+- **RESOLVED: Modular CLI/MCP registration** — Phase 2 CLI and Phase 3 MCP use registration patterns for Phase 4/5 extensibility.
 
 ## Session Continuity
 

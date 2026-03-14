@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Tedify is an agentic-first presentation platform built on Slidev. It wraps Slidev's web-native rendering engine with a management layer — database-backed slide ordering, a CLI/MCP interface for AI agents, a template system, a component library with registry, Google Slides embed interop, and a presentation dashboard. It runs locally (SQLite) and in the cloud (Postgres) from day one, deployed at tedify.app.
+Tedify is an agentic-first presentation platform built on Slidev. It wraps Slidev's web-native rendering engine with a management layer — database-backed slide ordering, a CLI/MCP interface for AI agents, a template system, a component library with registry, Google Slides embed interop, and a presentation dashboard. It runs locally (PGLite) and in the cloud (Postgres) from day one, deployed at tedify.app.
 
 ## Core Value
 
@@ -32,7 +32,7 @@ An AI agent can create a complete, visually rich presentation through structured
 - [ ] Presentation dashboard (card grid, thumbnails, search)
 - [ ] Template & component browser panel in UI
 - [ ] WebSocket live reload on slide changes
-- [ ] Dual deployment: local (SQLite + filesystem) and cloud (Postgres + S3)
+- [ ] Dual deployment: local (PGLite + filesystem) and cloud (Postgres + S3)
 - [ ] Single-user cloud instance at tedify.app
 - [ ] Presenter mode (unchanged from Slidev — remotes, speaker notes)
 - [ ] PDF export
@@ -63,7 +63,7 @@ An AI agent can create a complete, visually rich presentation through structured
 ## Constraints
 
 - **Tech stack:** TypeScript, Vue 3, Vite, Slidev (pinned), Drizzle ORM, pnpm workspace
-- **Database:** Drizzle ORM abstracting SQLite (local) and Postgres (cloud) — no raw SQL
+- **Database:** Drizzle ORM with single Postgres schema — PGLite (local) and Postgres (cloud) — no raw SQL
 - **Rendering:** Slidev is the rendering engine — do not fork, extend via plugins/components
 - **Asset paths:** Relative references in Markdown — must work on both local filesystem and S3
 - **Cloud target:** tedify.app — single-user, no auth flows in MVP
@@ -74,7 +74,7 @@ An AI agent can create a complete, visually rich presentation through structured
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Slidev as pinned dependency, not fork | Upgrades on our schedule; extend via plugins; avoid maintenance burden | — Pending |
-| Drizzle ORM for database abstraction | Same schema/queries across SQLite, Postgres, Turso | — Pending |
+| Drizzle ORM with PGLite for local mode | Single Postgres schema via PGLite (local) and postgres.js (cloud); eliminates dual-dialect problem | — Pending |
 | Per-slide files + DB ordering | Solves token waste problem; reordering = DB update not file manipulation | — Pending |
 | Component registry built in MVP | Without it, every new component requires code changes; tool isn't useful for real presentations | — Pending |
 | Google Slides embed-by-reference | Zero-friction adoption; import/convert too complex for MVP | — Pending |
@@ -83,4 +83,4 @@ An AI agent can create a complete, visually rich presentation through structured
 | Agent creates, Tedify presents | Plays to each system's strengths; Tedify is the viewing/presenting layer | — Pending |
 
 ---
-*Last updated: 2026-03-13 after initialization*
+*Last updated: 2026-03-13 after gap analysis review*
