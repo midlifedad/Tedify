@@ -1,8 +1,10 @@
 /**
- * Tests for component seed data and seedComponents function.
+ * Tests for component and template seed data and seed functions.
  *
  * Validates the CURATED_COMPONENTS catalog (25 components, 6 categories)
  * and the idempotent seedComponents(db) function.
+ * Validates BUILT_IN_TEMPLATES (12 templates, 3 categories)
+ * and the idempotent seedTemplates(db) function.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -10,6 +12,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createTestDb, type TestDb } from '../../__tests__/helpers/setup-db';
 import { CURATED_COMPONENTS, seedComponents } from '../components';
 import { listComponents } from '../../operations/components';
+import { BUILT_IN_TEMPLATES, seedTemplates } from '../templates';
+import { listTemplates } from '../../operations/templates';
 
 let testDb: TestDb;
 
@@ -137,5 +141,98 @@ describe('seedComponents', () => {
 
     const all = await listComponents(testDb.db);
     expect(all).toHaveLength(25);
+  });
+});
+
+// ─── Template seed tests ──────────────────────────────────────────────────
+
+describe('BUILT_IN_TEMPLATES', () => {
+  it('contains exactly 12 templates', () => {
+    expect(BUILT_IN_TEMPLATES).toHaveLength(12);
+  });
+
+  it('covers intro, content, and closing categories', () => {
+    const categories = new Set(BUILT_IN_TEMPLATES.map((t) => t.category));
+    expect(categories.has('intro')).toBe(true);
+    expect(categories.has('content')).toBe(true);
+    expect(categories.has('closing')).toBe(true);
+  });
+
+  it('has correct category distribution: intro(2), content(8+), closing(1+)', () => {
+    const counts = BUILT_IN_TEMPLATES.reduce<Record<string, number>>((acc, t) => {
+      const cat = t.category || 'uncategorized';
+      acc[cat] = (acc[cat] || 0) + 1;
+      return acc;
+    }, {});
+
+    expect(counts['intro']).toBe(2);
+    expect(counts['content']).toBeGreaterThanOrEqual(8);
+    expect(counts['closing']).toBeGreaterThanOrEqual(1);
+  });
+
+  it('every template has name, markdownTemplate, and valid parameter definitions', () => {
+    for (const tmpl of BUILT_IN_TEMPLATES) {
+      expect(tmpl.name, `template missing name`).toBeTruthy();
+      expect(tmpl.markdownTemplate, `${tmpl.name} missing markdownTemplate`).toBeTruthy();
+      if (tmpl.parameters) {
+        for (const param of tmpl.parameters) {
+          expect(param.name, `param in ${tmpl.name} missing name`).toBeTruthy();
+          expect(['string', 'number', 'boolean']).toContain(param.type);
+          expect(param.description, `param ${param.name} in ${tmpl.name} missing description`).toBeTruthy();
+          expect(typeof param.required).toBe('boolean');
+        }
+      }
+    }
+  });
+
+  it('every <<param>> token in markdownTemplate has a matching parameter entry', () => {
+    for (const tmpl of BUILT_IN_TEMPLATES) {
+      const tokens = [...tmpl.markdownTemplate.matchAll(/<<(\w+)>>/g)].map((m) => m[1]);
+      const paramNames = new Set((tmpl.parameters || []).map((p) => p.name));
+
+      for (const token of tokens) {
+        expect(
+          paramNames.has(token),
+          `Template "${tmpl.name}" has token <<${token}>> but no matching parameter definition`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it('template layouts match Slidev built-in layouts', () => {
+    const validLayouts = new Set([
+      'cover', 'section', 'two-cols', 'two-cols-header',
+      'image-left', 'image-right', 'quote', 'default', 'center',
+    ]);
+
+    for (const tmpl of BUILT_IN_TEMPLATES) {
+      if (tmpl.layout) {
+        expect(
+          validLayouts.has(tmpl.layout),
+          `Template "${tmpl.name}" has invalid layout: ${tmpl.layout}`
+        ).toBe(true);
+      }
+    }
+  });
+});
+
+describe('seedTemplates', () => {
+  it('inserts 12 templates on first call', async () => {
+    const inserted = await seedTemplates(testDb.db);
+    expect(inserted).toHaveLength(12);
+
+    const all = await listTemplates(testDb.db);
+    expect(all).toHaveLength(12);
+  });
+
+  it('is idempotent: second call does not create duplicates', async () => {
+    const first = await seedTemplates(testDb.db);
+    expect(first).toHaveLength(12);
+
+    const second = await seedTemplates(testDb.db);
+    expect(second).toHaveLength(0);
+
+    const all = await listTemplates(testDb.db);
+    expect(all).toHaveLength(12);
   });
 });
