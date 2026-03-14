@@ -64,7 +64,7 @@ Plans:
 ### Phase 3: MCP Server & Live Reload
 **Goal**: An AI agent can create and modify slides via MCP tool calls and see changes reflected in the browser within 1 second
 **Depends on**: Phase 2
-**Requirements**: MCP-01, MCP-02, MCP-03, MCP-04, LIVE-01, LIVE-02, API-01
+**Requirements**: MCP-01, MCP-04, LIVE-01, LIVE-02, API-01
 **Success Criteria** (what must be TRUE):
   1. MCP server starts via stdio and responds to tool discovery (list_tools) with valid JSON-RPC
   2. Agent can create a full presentation with multiple slides using only MCP tool calls
@@ -82,7 +82,7 @@ Plans:
 ### Phase 4: Template System & Component Registry
 **Goal**: Users and agents can discover, apply, and create templates and components to build visually rich slides without manual setup
 **Depends on**: Phase 2 (needs slide CRUD for template apply and component usage)
-**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04, TMPL-05, COMP-01, COMP-02, COMP-03, COMP-04, COMP-05, CLI-03
+**Requirements**: TMPL-01, TMPL-02, TMPL-03, TMPL-04, TMPL-05, COMP-01, COMP-02, COMP-03, COMP-04, COMP-05, CLI-03, MCP-02, MCP-03
 **Success Criteria** (what must be TRUE):
   1. User can create parameterized templates with `<<param>>` delimiters and apply them to create new slides
   2. User can list and browse templates by category, seeing parameter definitions
@@ -91,6 +91,8 @@ Plans:
   5. User can search components by keyword and browse by category, viewing parameter definitions and usage examples
   6. 20-30 curated starter components ship across categories (backgrounds, text animations, 3D, data viz, interactive, layout)
   7. CLI covers template and component operations (list, search, apply, register)
+  8. Agent can discover and apply templates via MCP tool calls
+  9. Agent can search and query components via MCP tool calls
 **Plans**: TBD
 
 Plans:

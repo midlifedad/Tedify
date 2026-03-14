@@ -203,8 +203,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLI-02 | Phase 2 | Complete |
 | CLI-03 | Phase 4 | Pending |
 | MCP-01 | Phase 3 | Pending |
-| MCP-02 | Phase 3 | Pending |
-| MCP-03 | Phase 3 | Pending |
+| MCP-02 | Phase 4 | Pending |
+| MCP-03 | Phase 4 | Pending |
 | MCP-04 | Phase 3 | Pending |
 | TMPL-01 | Phase 4 | Pending |
 | TMPL-02 | Phase 4 | Pending |
@@ -243,4 +243,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-13*
-*Last updated: 2026-03-13 after gap analysis review*
+*Last updated: 2026-03-14 after Phase 3 plan revision (MCP-02, MCP-03 moved to Phase 4)*
