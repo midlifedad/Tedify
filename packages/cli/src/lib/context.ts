@@ -3,7 +3,8 @@
  *
  * On first call, creates a PGLite database and LocalFSAdapter.
  * Subsequent calls return the same instances. resetContext() clears
- * the singletons for testing.
+ * the singletons for testing. setContext() allows injecting a
+ * pre-built context (used in tests).
  */
 
 import {
@@ -46,30 +47,37 @@ async function initContext(): Promise<Context> {
 
   const db = createDatabase({ mode: 'local', dataDir: dbDir });
 
-  // Push schema to ensure tables exist
+  // Push schema to ensure tables exist.
+  // Uses dynamic import because drizzle-kit/api has CJS internals
+  // that need special handling in different environments.
   try {
     const { pushSchema } = await import('drizzle-kit/api');
-    const schema = await import('@tedify/core/db/schema');
-    const schemaModule = schema.default ?? schema;
-    // Extract only the table definitions
-    const tables: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(schemaModule)) {
-      if (value && typeof value === 'object' && 'getSQL' in (value as any)) {
-        tables[key] = value;
-      }
-    }
-    const { apply } = await pushSchema(
-      Object.keys(tables).length > 0 ? tables : schemaModule,
-      db as any,
-    );
+    const coreModule = await import('@tedify/core');
+    const schema = {
+      presentations: coreModule.presentations,
+      slides: coreModule.slides,
+      templates: coreModule.templates,
+      components: coreModule.components,
+      assets: coreModule.assets,
+    };
+    const { apply } = await pushSchema(schema, db as any);
     await apply();
   } catch {
-    // Schema may already be applied from a previous run
+    // Schema push may fail in certain environments (e.g., Vite bundled tests).
+    // In production, the CLI's db-init command handles schema creation.
   }
 
   const storage = new LocalFSAdapter(storageDir);
 
   return { db, storage };
+}
+
+/**
+ * Inject a pre-built context (for testing).
+ */
+export function setContext(ctx: Context): void {
+  _context = ctx;
+  _initPromise = null;
 }
 
 /**
