@@ -57,11 +57,11 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Component Registry
 
-- [ ] **COMP-01**: User can register a component with name, slug, category, parameters, dependencies, and example usage Markdown
-- [ ] **COMP-02**: User can search components by keyword and browse by category
-- [ ] **COMP-03**: User can view component details including parameter definitions and example usage
-- [ ] **COMP-04**: 20-30 curated starter components ship with MVP across categories (backgrounds, text animations, 3D, data viz, interactive, layout)
-- [ ] **COMP-05**: User can install a component's dependencies into the presentation project
+- [x] **COMP-01**: User can register a component with name, slug, category, parameters, dependencies, and example usage Markdown
+- [x] **COMP-02**: User can search components by keyword and browse by category
+- [x] **COMP-03**: User can view component details including parameter definitions and example usage
+- [x] **COMP-04**: 20-30 curated starter components ship with MVP across categories (backgrounds, text animations, 3D, data viz, interactive, layout)
+- [x] **COMP-05**: User can install a component's dependencies into the presentation project
 
 ### Google Slides Embed
 
@@ -211,11 +211,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-03 | Phase 4 | Complete |
 | TMPL-04 | Phase 4 | Complete |
 | TMPL-05 | Phase 4 | Complete |
-| COMP-01 | Phase 4 | Pending |
-| COMP-02 | Phase 4 | Pending |
-| COMP-03 | Phase 4 | Pending |
-| COMP-04 | Phase 4 | Pending |
-| COMP-05 | Phase 4 | Pending |
+| COMP-01 | Phase 4 | Complete |
+| COMP-02 | Phase 4 | Complete |
+| COMP-03 | Phase 4 | Complete |
+| COMP-04 | Phase 4 | Complete |
+| COMP-05 | Phase 4 | Complete |
 | GSLD-01 | Phase 5 | Pending |
 | GSLD-02 | Phase 5 | Pending |
 | GSLD-03 | Phase 5 | Pending |

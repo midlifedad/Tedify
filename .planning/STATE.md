@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-03-14T03:24:30.938Z"
+last_updated: "2026-03-14T03:24:51.835Z"
 last_activity: "2026-03-14 -- Plan 04-02 complete: Component CRUD + search + 25 curated seed components, 201 tests total"
 progress:
   total_phases: 7
@@ -60,6 +60,7 @@ Progress: [██████░░░░] 67% (2/3 plans in phase)
 - 04-01: 5min (2 tasks, 7 files)
 
 *Updated after each plan completion*
+| Phase 04 P02 | 5min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,9 @@ Recent decisions affecting current work:
 - [Phase 04]: [04-01]: applyTemplate keeps unrecognized <<param>> tokens as-is rather than stripping or erroring
 - [Phase 04]: [04-01]: seedTemplates checks row count (not names) for idempotency
 - [Phase 04]: [04-01]: Template-to-slide linking via templateId in CreateSlideInput, not post-creation update
+- [Phase 04]: [04-02]: Component operations follow same DI pattern as presentations/slides: (db, ...) args, no globals
+- [Phase 04]: [04-02]: getComponentDeps is pure data extraction -- does not install packages (CLI layer responsibility)
+- [Phase 04]: [04-02]: seedComponents uses listComponents().length > 0 for idempotency check
 
 ### Pending Todos
 
