@@ -17,6 +17,8 @@ import type { Database, StorageAdapter } from '@tedify/core';
 import { presentationRoutes } from './routes/presentations.js';
 import { slideRoutes } from './routes/slides.js';
 import { generationRoutes } from './routes/generation.js';
+import { templateRoutes } from './routes/templates.js';
+import { componentRoutes } from './routes/components.js';
 import { setupWebSocket } from './ws/index.js';
 
 export function createApp(db: Database, storage: StorageAdapter) {
@@ -32,6 +34,8 @@ export function createApp(db: Database, storage: StorageAdapter) {
   app.route('/api/presentations', presentationRoutes(db, storage, broadcast));
   app.route('/api/slides', slideRoutes(db, storage, broadcast));
   app.route('/api/generate', generationRoutes(db, storage, broadcast));
+  app.route('/api/templates', templateRoutes(db, storage, broadcast));
+  app.route('/api/components', componentRoutes(db, storage, broadcast));
 
   // Health check
   app.get('/api/health', (c) => c.json({ ok: true, version: '0.1.0' }));

@@ -11,6 +11,8 @@ import {
   registerPresentationTools,
   registerSlideTools,
   registerGenerationTools,
+  registerTemplateTools,
+  registerComponentTools,
 } from './tools/index.js';
 
 import type { Database, StorageAdapter } from '@tedify/core';
@@ -32,6 +34,8 @@ export async function createTedifyMcpServer(): Promise<TedifyMcpServer> {
   registerPresentationTools(server, db, storage);
   registerSlideTools(server, db, storage);
   registerGenerationTools(server, db, storage);
+  registerTemplateTools(server, db, storage);
+  registerComponentTools(server, db, storage);
 
   return { server, db, storage };
 }
