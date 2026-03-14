@@ -1,7 +1,7 @@
 /**
  * Verification of modular tool registration and tool count.
  *
- * Ensures createTedifyMcpServer registers exactly 10 tools
+ * Ensures createTedifyMcpServer registers exactly 15 tools
  * with the correct names, and that each registration function
  * can be called independently.
  */
@@ -18,6 +18,8 @@ import {
   registerPresentationTools,
   registerSlideTools,
   registerGenerationTools,
+  registerTemplateTools,
+  registerComponentTools,
 } from '../tools/index.js';
 import { createTestDb, type TestDb } from '../../../core/src/__tests__/helpers/setup-db.js';
 import { LocalFSAdapter, type Database, type StorageAdapter } from '@tedify/core';
@@ -38,6 +40,11 @@ const EXPECTED_TOOLS = [
   'delete_slide',
   'list_slides',
   'generate_manifest',
+  'list_templates',
+  'apply_template',
+  'list_components',
+  'search_components',
+  'get_component',
 ];
 
 beforeEach(async () => {
@@ -60,11 +67,11 @@ function getToolNames(server: McpServer): string[] {
 }
 
 describe('Tool registration', () => {
-  it('createTedifyMcpServer registers exactly 10 tools', async () => {
+  it('createTedifyMcpServer registers exactly 15 tools', async () => {
     const { server } = await createTedifyMcpServer();
     const names = getToolNames(server);
 
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(15);
   });
 
   it('tool names match expected set', async () => {
@@ -120,6 +127,33 @@ describe('Tool registration', () => {
 
     registerGenerationTools(server, db, storage);
     expect(getToolNames(server)).toHaveLength(10);
+
+    registerTemplateTools(server, db, storage);
+    expect(getToolNames(server)).toHaveLength(12);
+
+    registerComponentTools(server, db, storage);
+    expect(getToolNames(server)).toHaveLength(15);
+  });
+
+  it('registerTemplateTools can be called independently', () => {
+    const server = new McpServer({ name: 'test', version: '0.0.1' });
+    registerTemplateTools(server, db, storage);
+
+    const names = getToolNames(server);
+    expect(names).toHaveLength(2);
+    expect(names).toContain('list_templates');
+    expect(names).toContain('apply_template');
+  });
+
+  it('registerComponentTools can be called independently', () => {
+    const server = new McpServer({ name: 'test', version: '0.0.1' });
+    registerComponentTools(server, db, storage);
+
+    const names = getToolNames(server);
+    expect(names).toHaveLength(3);
+    expect(names).toContain('list_components');
+    expect(names).toContain('search_components');
+    expect(names).toContain('get_component');
   });
 
   it('each registration function is a callable export from the tools barrel', async () => {
@@ -128,5 +162,7 @@ describe('Tool registration', () => {
     expect(typeof toolsModule.registerPresentationTools).toBe('function');
     expect(typeof toolsModule.registerSlideTools).toBe('function');
     expect(typeof toolsModule.registerGenerationTools).toBe('function');
+    expect(typeof toolsModule.registerTemplateTools).toBe('function');
+    expect(typeof toolsModule.registerComponentTools).toBe('function');
   });
 });
