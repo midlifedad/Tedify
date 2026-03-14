@@ -14,6 +14,7 @@ import { Command } from 'commander';
 
 import { createPresentationCommand } from '../commands/presentation.js';
 import { createSlideCommand } from '../commands/slide.js';
+import { createEmbedCommand } from '../commands/embed.js';
 import { resetContext, setContext } from '../lib/context.js';
 import { createTestDb, type TestDb } from '../../../core/src/__tests__/helpers/setup-db.js';
 import { LocalFSAdapter } from '@tedify/core';
@@ -35,6 +36,7 @@ function buildProgram(): Command {
   program.exitOverride();
   program.addCommand(createPresentationCommand());
   program.addCommand(createSlideCommand());
+  program.addCommand(createEmbedCommand());
   return program;
 }
 
@@ -176,6 +178,77 @@ describe('Slide commands', () => {
   });
 });
 
+describe('Embed commands', () => {
+  it('tedify embed create --presentation <id> --url <url> --json creates embed slide', async () => {
+    const program = buildProgram();
+    const pres = await runJson(program, ['presentation', 'create', '--title', 'Embed Test']);
+    const presId = pres.data.id;
+
+    const result = await runJson(program, [
+      'embed', 'create',
+      '--presentation', presId,
+      '--url', 'https://docs.google.com/presentation/d/ABC123/edit',
+    ]);
+
+    expect(result.ok).toBe(true);
+    expect(result.data).toBeDefined();
+    expect(result.data.id).toBeDefined();
+    expect(result.data.presentationId).toBe(presId);
+    expect(result.data.slideType).toBe('embed');
+    expect(result.data.embedSource).toBeDefined();
+  });
+
+  it('tedify embed create with --title and --position passes optional params', async () => {
+    const program = buildProgram();
+    const pres = await runJson(program, ['presentation', 'create', '--title', 'Embed Opts']);
+    const presId = pres.data.id;
+
+    const result = await runJson(program, [
+      'embed', 'create',
+      '--presentation', presId,
+      '--url', 'https://docs.google.com/presentation/d/ABC123/edit',
+      '--title', 'My Embed',
+      '--position', '0',
+    ]);
+
+    expect(result.ok).toBe(true);
+    expect(result.data.title).toBe('My Embed');
+    expect(result.data.position).toBe(0);
+  });
+
+  it('tedify embed create with invalid URL produces error (not stack trace)', async () => {
+    const program = buildProgram();
+    const pres = await runJson(program, ['presentation', 'create', '--title', 'Error Test']);
+    const presId = pres.data.id;
+
+    const result = await runJson(program, [
+      'embed', 'create',
+      '--presentation', presId,
+      '--url', 'https://example.com/not-google-slides',
+    ]);
+
+    expect(result.ok).toBe(false);
+    expect(result.error).toBeDefined();
+    expect(result.error).toContain('Not a valid Google Slides URL');
+  });
+
+  it('after embed create, slides.md manifest is regenerated', async () => {
+    const program = buildProgram();
+    const pres = await runJson(program, ['presentation', 'create', '--title', 'Manifest Embed Test']);
+    const presId = pres.data.id;
+
+    await runJson(program, [
+      'embed', 'create',
+      '--presentation', presId,
+      '--url', 'https://docs.google.com/presentation/d/ABC123/edit',
+    ]);
+
+    const manifestPath = path.join(tempDir, 'presentations', presId, 'slides.md');
+    const manifest = await readFile(manifestPath, 'utf-8');
+    expect(manifest).toContain('src: ./slides/');
+  });
+});
+
 describe('Noun-verb pattern', () => {
   it('commands follow tedify <noun> <verb> structure', () => {
     const program = buildProgram();
@@ -184,6 +257,7 @@ describe('Noun-verb pattern', () => {
     // Top-level commands are nouns
     expect(commands).toContain('presentation');
     expect(commands).toContain('slide');
+    expect(commands).toContain('embed');
 
     // Each noun has verb subcommands
     const presCmd = program.commands.find((c) => c.name() === 'presentation')!;
@@ -193,5 +267,9 @@ describe('Noun-verb pattern', () => {
     const slideCmd = program.commands.find((c) => c.name() === 'slide')!;
     const slideVerbs = slideCmd.commands.map((c) => c.name());
     expect(slideVerbs).toEqual(expect.arrayContaining(['create', 'get', 'update', 'delete', 'reorder', 'duplicate', 'list']));
+
+    const embedCmd = program.commands.find((c) => c.name() === 'embed')!;
+    const embedVerbs = embedCmd.commands.map((c) => c.name());
+    expect(embedVerbs).toEqual(expect.arrayContaining(['create']));
   });
 });
