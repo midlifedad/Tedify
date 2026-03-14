@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+packages/server/public
+data
+*.db
+*.db-shm
+*.db-wal
+.git
+.planning
+.env
+.env.*

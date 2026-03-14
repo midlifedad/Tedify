@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": [],
+    "noEmit": true
+  },
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/server/tsconfig.build.json" },
+    { "path": "packages/cli/tsconfig.build.json" },
+    { "path": "packages/mcp/tsconfig.build.json" }
+  ],
+  "files": []
+}

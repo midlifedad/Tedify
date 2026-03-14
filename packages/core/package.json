@@ -20,5 +20,8 @@
     "@electric-sql/pglite": "^0.2.0",
     "drizzle-orm": "^0.45.0",
     "postgres": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0"
   }
 }
