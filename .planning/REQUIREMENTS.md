@@ -16,7 +16,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 - [x] **PRES-05**: User can delete a presentation and all its slides
 - [x] **PRES-06**: User can view a single presentation's details (title, description, theme, slide count, dates)
 - [x] **PRES-07**: User can update a presentation's title, description, or theme
-- [ ] **PRES-08**: User can start a dev server for a presentation via `tedify serve <id>` to view it in a browser
+- [x] **PRES-08**: User can start a dev server for a presentation via `tedify serve <id>` to view it in a browser
 
 ### Slide Operations
 
@@ -188,7 +188,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRES-05 | Phase 1 | Complete |
 | PRES-06 | Phase 1 | Complete |
 | PRES-07 | Phase 1 | Complete |
-| PRES-08 | Phase 2 | Pending |
+| PRES-08 | Phase 2 | Complete |
 | SLIDE-01 | Phase 1 | Complete |
 | SLIDE-02 | Phase 1 | Complete |
 | SLIDE-03 | Phase 1 | Complete |

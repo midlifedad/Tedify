@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-14T02:00:32Z"
-last_activity: "2026-03-14 -- Plan 02-02 complete: @tedify/cli with 14 noun-verb commands, 83 tests total"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-03-14T02:06:37Z"
+last_activity: "2026-03-14 -- Plan 02-03 complete: tedify serve command with Slidev dev server, Phase 2 done, 89 tests total"
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 3
-  completed_plans: 5
-  percent: 67
+  completed_plans: 6
+  percent: 100
 ---
 
 # Project State
@@ -21,30 +21,30 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 2 in progress. Plans 02-01 (generation pipeline) and 02-02 (CLI) complete, Plan 02-03 (serve) next.
+**Current focus:** Phase 2 complete. All 3 plans done (generation pipeline, CLI, serve). Ready for Phase 3 (MCP Server & Live Reload).
 
 ## Current Position
 
-Phase: 2 of 7 (Generation Pipeline & CLI) -- IN PROGRESS
-Plan: 2 of 3 in current phase
-Status: In Progress
-Last activity: 2026-03-14 -- Plan 02-02 complete: @tedify/cli with 14 noun-verb commands, 83 tests total
+Phase: 2 of 7 (Generation Pipeline & CLI) -- COMPLETE
+Plan: 3 of 3 in current phase
+Status: Complete
+Last activity: 2026-03-14 -- Plan 02-03 complete: tedify serve command with Slidev dev server, Phase 2 done, 89 tests total
 
-Progress: [██████----] 67% (2/3 plans in phase)
+Progress: [██████████] 100% (3/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 5min
-- Total execution time: 23min
+- Total plans completed: 6
+- Average duration: 4min
+- Total execution time: 25min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - Data Layer | 3/3 | 10min | 3min |
-| 2 - Generation Pipeline & CLI | 2/3 | 13min | 7min |
+| 2 - Generation Pipeline & CLI | 3/3 | 15min | 5min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -52,6 +52,7 @@ Progress: [██████----] 67% (2/3 plans in phase)
 - 01-03: 4min (2 tasks, 6 files)
 - 02-01: 2min (2 tasks, 3 files)
 - 02-02: 11min (2 tasks, 11 files)
+- 02-03: 2min (1 task, 3 files)
 
 *Updated after each plan completion*
 
@@ -78,6 +79,9 @@ Recent decisions affecting current work:
 - [02-02]: setContext() injection pattern for tests avoids drizzle-kit/api CJS compatibility issues in Vite
 - [02-02]: Vite alias resolves @tedify/core to source TypeScript (no build needed for dev/test)
 - [02-02]: Slide delete captures presentationId before deletion to enable manifest regeneration
+- [02-03]: Serve is a top-level command (tedify serve), not noun-verb -- it's an action, not a CRUD operation
+- [02-03]: Dynamic import of @slidev/cli via await import() for lazy loading heavy Slidev dependencies
+- [02-03]: PGLite rejects non-UUID strings for uuid columns -- tests must use valid UUID format for nonexistent ID scenarios
 
 ### Pending Todos
 
@@ -105,7 +109,7 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: Completed 02-02-PLAN.md
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
 
 ---

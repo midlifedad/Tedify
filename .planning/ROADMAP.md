@@ -58,8 +58,8 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md -- Manifest-based slides.md generation pipeline (src: import pattern, frontmatter preservation, <50ms perf)
-- [ ] 02-02-PLAN.md -- @tedify/cli package with presentation and slide commands (Commander.js, --json, auto-regeneration)
-- [ ] 02-03-PLAN.md -- `tedify serve` command with Slidev programmatic dev server integration
+- [x] 02-02-PLAN.md -- @tedify/cli package with presentation and slide commands (Commander.js, --json, auto-regeneration)
+- [x] 02-03-PLAN.md -- `tedify serve` command with Slidev programmatic dev server integration
 
 ### Phase 3: MCP Server & Live Reload
 **Goal**: An AI agent can create and modify slides via MCP tool calls and see changes reflected in the browser within 1 second
@@ -164,7 +164,7 @@ Dependency graph:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Layer & Monorepo Foundation | 3/3 | Complete |  |
-| 2. Generation Pipeline & CLI | 1/3 | In Progress | - |
+| 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
 | 3. MCP Server, Live Reload & HTTP API | 0/3 | Not started | - |
 | 4. Template System & Component Registry | 0/3 | Not started | - |
 | 5. Google Slides Embed | 0/1 | Not started | - |
