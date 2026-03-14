@@ -53,3 +53,15 @@ export {
   archivePresentation,
   deletePresentation,
 } from './operations/presentations';
+
+// ─── Operations: Slides ───────────────────────────────────────────────────
+
+export {
+  createSlide,
+  getSlide,
+  updateSlide,
+  deleteSlide,
+  reorderSlides,
+  duplicateSlide,
+  listSlides,
+} from './operations/slides';
