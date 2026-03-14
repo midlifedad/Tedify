@@ -130,7 +130,7 @@ describe('listComponents', () => {
 describe('searchComponents', () => {
   it('finds components by name (case-insensitive)', async () => {
     await registerComponent(testDb.db, makeComponent({ name: 'Aurora Background', slug: 'aurora' }));
-    await registerComponent(testDb.db, makeComponent({ name: 'Particle Effect', slug: 'particle' }));
+    await registerComponent(testDb.db, makeComponent({ name: 'Particle Effect', slug: 'particle', description: 'Floating particles' }));
 
     const results = await searchComponents(testDb.db, 'aurora');
     expect(results).toHaveLength(1);

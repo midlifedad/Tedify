@@ -70,3 +70,22 @@ export {
 
 export { generateManifest } from './generation/generate';
 export type { GenerateResult } from './generation/generate';
+
+// ─── Types: Components ──────────────────────────────────────────────────
+
+export type {
+  ComponentParameter,
+  CreateComponentInput,
+  ComponentRow,
+} from './types';
+
+// ─── Operations: Components ─────────────────────────────────────────────
+
+export {
+  registerComponent,
+  listComponents,
+  searchComponents,
+  getComponent,
+  getComponentBySlug,
+  getComponentDeps,
+} from './operations/components';
