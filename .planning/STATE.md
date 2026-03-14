@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-03-14T03:24:51.835Z"
-last_activity: "2026-03-14 -- Plan 04-02 complete: Component CRUD + search + 25 curated seed components, 201 tests total"
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-03-14T03:32:23Z"
+last_activity: "2026-03-14 -- Plan 04-03 complete: CLI/MCP/HTTP integration for templates and components, 243 tests total"
 progress:
   total_phases: 7
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 11
-  completed_plans: 10
-  percent: 67
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 4 in progress. Plans 1-2 done (Template CRUD + Component Registry). Plan 3 remaining (MCP/CLI/API integration).
+**Current focus:** Phase 4 complete. All 3 plans done (Template CRUD + Component Registry + CLI/MCP/HTTP integration). Ready for Phase 5.
 
 ## Current Position
 
-Phase: 4 of 7 (Template System & Component Registry)
-Plan: 2 of 3 in current phase
-Status: In Progress
-Last activity: 2026-03-14 -- Plan 04-02 complete: Component CRUD + search + 25 curated seed components, 201 tests total
+Phase: 4 of 7 (Template System & Component Registry) -- COMPLETE
+Plan: 3 of 3 in current phase
+Status: Phase Complete
+Last activity: 2026-03-14 -- Plan 04-03 complete: CLI/MCP/HTTP integration for templates and components, 243 tests total
 
-Progress: [██████░░░░] 67% (2/3 plans in phase)
+Progress: [██████████] 100% (3/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 11
 - Average duration: 4min
-- Total execution time: 40min
+- Total execution time: 51min
 
 **By Phase:**
 
@@ -46,7 +46,7 @@ Progress: [██████░░░░] 67% (2/3 plans in phase)
 | 1 - Data Layer | 3/3 | 10min | 3min |
 | 2 - Generation Pipeline & CLI | 3/3 | 15min | 5min |
 | 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
-| 4 - Template System & Component Registry | 1/3 | 5min | 5min |
+| 4 - Template System & Component Registry | 3/3 | 16min | 5min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -59,8 +59,8 @@ Progress: [██████░░░░] 67% (2/3 plans in phase)
 - 03-02: 5min (2 tasks, 14 files)
 - 04-01: 5min (2 tasks, 7 files)
 
-*Updated after each plan completion*
-| Phase 04 P02 | 5min | 2 tasks | 6 files |
+- 04-02: 5min (2 tasks, 6 files)
+- 04-03: 6min (2 tasks, 18 files)
 
 ## Accumulated Context
 
@@ -101,6 +101,10 @@ Recent decisions affecting current work:
 - [Phase 04]: [04-02]: Component operations follow same DI pattern as presentations/slides: (db, ...) args, no globals
 - [Phase 04]: [04-02]: getComponentDeps is pure data extraction -- does not install packages (CLI layer responsibility)
 - [Phase 04]: [04-02]: seedComponents uses listComponents().length > 0 for idempotency check
+- [Phase 04]: [04-03]: CLI --param uses dual format: key=value for apply, name:type:desc:required for create/register
+- [Phase 04]: [04-03]: component install prints pnpm add command (does not auto-install)
+- [Phase 04]: [04-03]: MCP apply_template catches errors and returns errorContent (does not throw)
+- [Phase 04]: [04-03]: Component search route registered before /:slug to prevent collision (same pattern as presentations)
 
 ### Pending Todos
 
@@ -127,8 +131,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T03:24:30.936Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-03-14T03:32:23Z
+Stopped at: Completed 04-03-PLAN.md
 Resume file: None
 
 ---

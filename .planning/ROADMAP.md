@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 1: Data Layer & Monorepo Foundation** - PGLite + Drizzle schema, storage abstraction, pnpm workspace, core skeleton
 - [ ] **Phase 2: Generation Pipeline & CLI** - Per-slide-to-slides.md pipeline, CLI with all CRUD operations and --json output
 - [ ] **Phase 3: MCP Server & Live Reload** - Agent-callable MCP tools over stdio, WebSocket live reload on changes
-- [ ] **Phase 4: Template System & Component Registry** - Parameterized templates, component registry, curated starter libraries
+- [x] **Phase 4: Template System & Component Registry** - Parameterized templates, component registry, curated starter libraries (completed 2026-03-14)
 - [ ] **Phase 5: Google Slides Embed** - Embed-by-reference with URL parsing, iframe rendering, embed badges
 - [ ] **Phase 6: Dashboard UI** - Presentation dashboard, drag-and-drop reordering, inline editor, template/component browser
 - [ ] **Phase 7: Cloud Deployment & Slidev Verification** - Production Postgres, S3 storage, tedify.app deployment, Slidev feature verification
@@ -93,7 +93,7 @@ Plans:
   7. CLI covers template and component operations (list, search, apply, register)
   8. Agent can discover and apply templates via MCP tool calls
   9. Agent can search and query components via MCP tool calls
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 04-01-PLAN.md -- Template CRUD operations (create, list, get, apply) with <<param>> substitution and 12 built-in seed templates
@@ -167,7 +167,7 @@ Dependency graph:
 | 1. Data Layer & Monorepo Foundation | 3/3 | Complete |  |
 | 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
-| 4. Template System & Component Registry | 0/3 | Not started | - |
+| 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
 | 5. Google Slides Embed | 0/1 | Not started | - |
 | 6. Dashboard UI | 0/3 | Not started | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |

@@ -38,13 +38,13 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 - [x] **CLI-01**: User can perform all slide and presentation operations via CLI commands using noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`)
 - [x] **CLI-02**: All CLI commands support `--json` flag returning structured JSON with consistent envelope format
-- [ ] **CLI-03**: CLI covers template and component operations (list, search, apply, register)
+- [x] **CLI-03**: CLI covers template and component operations (list, search, apply, register)
 
 ### MCP Server
 
 - [x] **MCP-01**: Agent can perform all slide and presentation operations via MCP tool calls over stdio transport
-- [ ] **MCP-02**: Agent can discover and apply templates via MCP tool calls
-- [ ] **MCP-03**: Agent can search and query components via MCP tool calls
+- [x] **MCP-02**: Agent can discover and apply templates via MCP tool calls
+- [x] **MCP-03**: Agent can search and query components via MCP tool calls
 - [x] **MCP-04**: MCP server starts with 8-10 core tools; all stdout redirected to stderr to prevent JSON-RPC corruption
 
 ### Template System
@@ -201,10 +201,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-04 | Phase 2 | Complete |
 | CLI-01 | Phase 2 | Complete |
 | CLI-02 | Phase 2 | Complete |
-| CLI-03 | Phase 4 | Pending |
+| CLI-03 | Phase 4 | Complete |
 | MCP-01 | Phase 3 | Complete |
-| MCP-02 | Phase 4 | Pending |
-| MCP-03 | Phase 4 | Pending |
+| MCP-02 | Phase 4 | Complete |
+| MCP-03 | Phase 4 | Complete |
 | MCP-04 | Phase 3 | Complete |
 | TMPL-01 | Phase 4 | Complete |
 | TMPL-02 | Phase 4 | Complete |
