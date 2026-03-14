@@ -27,9 +27,12 @@ import { resetContext, setContext } from '../lib/context.js';
 import { createTestDb, type TestDb } from '../../../core/src/__tests__/helpers/setup-db.js';
 import { LocalFSAdapter } from '@tedify/core';
 
-// Mock child_process.execFile to capture the slidev export command
-const mockExecFile = vi.fn((_cmd: string, _args: string[], _opts: any, cb: Function) => {
-  cb(null, 'Export complete', '');
+// Use vi.hoisted() so mockExecFile is available when vi.mock factory runs (hoisted to top)
+const { mockExecFile } = vi.hoisted(() => {
+  const mockExecFile = vi.fn((_cmd: string, _args: string[], _opts: any, cb: Function) => {
+    cb(null, 'Export complete', '');
+  });
+  return { mockExecFile };
 });
 
 vi.mock('node:child_process', () => ({

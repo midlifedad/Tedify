@@ -9,6 +9,7 @@ import { Command } from 'commander';
 import { createPresentationCommand } from './commands/presentation.js';
 import { createSlideCommand } from './commands/slide.js';
 import { createServeCommand } from './commands/serve.js';
+import { createExportCommand } from './commands/export.js';
 import { createTemplateCommand } from './commands/template.js';
 import { createComponentCommand } from './commands/component.js';
 import { createEmbedCommand } from './commands/embed.js';
@@ -30,6 +31,7 @@ program.addCommand(createEmbedCommand());
 
 // Register top-level action commands
 program.addCommand(createServeCommand());
+program.addCommand(createExportCommand());
 
 /**
  * Parse CLI arguments and execute the matching command.
