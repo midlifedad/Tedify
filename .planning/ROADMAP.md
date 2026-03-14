@@ -125,12 +125,12 @@ Plans:
   3. User can browse templates and components in a visual browser panel with previews and parameter info
   4. User can edit slide content inline with a Markdown editor
   5. Template-based slides show parameter form fields instead of raw Markdown, with toggle to raw mode
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 06-01: Presentation dashboard with card grid and search
-- [ ] 06-02: Slide overview grid with drag-and-drop reordering
-- [ ] 06-03: Inline editor and template/component browser panel
+- [ ] 06-01-PLAN.md -- Scaffold @tedify/dashboard package, API client, WebSocket composable, presentation card grid with search
+- [ ] 06-02-PLAN.md -- Slide overview grid with drag-and-drop reordering, inline Markdown editor, template parameter form
+- [ ] 06-03-PLAN.md -- Template and component browser panel, Hono serveStatic integration for production serving
 
 ### Phase 7: Cloud Deployment & Slidev Verification
 **Goal**: Tedify runs in the cloud at tedify.app with production Postgres and S3 storage, and all inherited Slidev features are verified working
@@ -170,7 +170,7 @@ Dependency graph:
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
 | 5. Google Slides Embed | 2/2 | Complete | 2026-03-14 |
-| 6. Dashboard UI | 0/3 | Not started | - |
+| 6. Dashboard UI | 0/3 | Planned | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
 
 ---
