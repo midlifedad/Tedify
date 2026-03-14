@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-03-14T04:47:45.994Z"
-last_activity: "2026-03-14 -- Plan 06-03 complete: Template & component browser with Hono serveStatic SPA integration, 293 tests total"
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-03-14T05:20:14.722Z"
+last_activity: "2026-03-14 -- Plan 07-01 complete: S3Adapter for R2, postgres.js connection factory, cloud-mode context, CSP headers, dual-mode migration. 321 tests."
 progress:
   total_phases: 7
   completed_phases: 6
-  total_plans: 16
-  completed_plans: 16
-  percent: 93
+  total_plans: 19
+  completed_plans: 17
+  percent: 89
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 6 in progress. Template/component browser and Hono static serving complete. 293 tests passing.
+**Current focus:** Phase 7 in progress. Plan 07-01 complete (cloud adapters). 321 tests passing. Plans 07-02 and 07-03 next.
 
 ## Current Position
 
-Phase: 6 of 7 (Dashboard UI) -- IN PROGRESS
-Plan: 3 of 3 in current phase -- COMPLETE
-Status: Phase 6 In Progress
-Last activity: 2026-03-14 -- Plan 06-03 complete: Template & component browser with Hono serveStatic SPA integration, 293 tests total
+Phase: 7 of 7 (Cloud Deployment & Slidev Verification)
+Plan: 1 of 3 in current phase -- COMPLETE
+Status: Executing Phase 7
+Last activity: 2026-03-14 -- Plan 07-01 complete: S3Adapter for R2, postgres.js connection factory, cloud-mode context, CSP headers, dual-mode migration. 321 tests.
 
-Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phase)
+Progress: [█████████░] 89% (17/19 plans overall, 1/3 in phase)
 
 ## Performance Metrics
 
@@ -68,6 +68,7 @@ Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phas
 - 06-01: 4min (2 tasks, 20 files)
 - 06-02: 5min (2 tasks, 12 files)
 - 06-03: 3min (2 tasks, 10 files)
+- 07-01: 6min (2 tasks, 12 files)
 
 ## Accumulated Context
 
@@ -126,6 +127,9 @@ Recent decisions affecting current work:
 - [Phase 06]: [06-02]: TemplateParamForm uses slot for raw mode so PresentationView controls the MarkdownEditor instance
 - [Phase 06]: [06-03]: serveStatic placed AFTER all /api/* routes and health check to ensure API routes take priority
 - [Phase 06]: [06-03]: Dashboard build and dev scripts added to dashboard package.json (missing from plan 01)
+- [Phase 07]: [07-01]: Top-level imports for postgres and drizzle-orm/postgres-js in connection.ts -- simplifies code, mocked in tests
+- [Phase 07]: [07-01]: Type assertion at factory boundary for cloud Database type -- Drizzle query builder API identical across drivers
+- [Phase 07]: [07-01]: CSP includes unsafe-inline/unsafe-eval for scriptSrc -- required by Slidev/Vue dynamic script evaluation
 
 ### Pending Todos
 
@@ -152,8 +156,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T04:47:45.992Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-03-14T05:20:14.720Z
+Stopped at: Completed 07-01-PLAN.md
 Resume file: None
 
 ---
