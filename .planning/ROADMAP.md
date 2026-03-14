@@ -34,12 +34,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Per-slide file architecture is proven: creating a slide writes an individual .md file, and the DB tracks ordering
   6. Canonical asset URL scheme (`/@tedify-assets/`) is defined in StorageAdapter and used for all asset references
   7. Slidev version pinned at ~52.12.0 in package.json with documented upgrade process
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md -- pnpm monorepo scaffolding, ESM config, Vitest, @tedify/core skeleton
 - [x] 01-02-PLAN.md -- Drizzle schema (5 tables), PGLite connection factory, StorageAdapter + LocalFS
-- [ ] 01-03-PLAN.md -- Presentation CRUD (7 ops) and Slide CRUD (7 ops) with full test coverage
+- [x] 01-03-PLAN.md -- Presentation CRUD (7 ops) and Slide CRUD (7 ops) with full test coverage
 
 ### Phase 2: Generation Pipeline & CLI
 **Goal**: A user can perform all presentation and slide operations via CLI, and per-slide files compose into a valid slides.md for Slidev rendering
@@ -47,19 +47,19 @@ Plans:
 **Requirements**: GEN-01, GEN-02, GEN-03, GEN-04, CLI-01, CLI-02, PRES-08, ASSET-01
 **Success Criteria** (what must be TRUE):
   1. Per-slide Markdown files compose into a single slides.md in database-defined order with correct `---` separators
-  2. Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) — verified with a test slide using Slidev-specific frontmatter
+  2. Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) -- verified with a test slide using Slidev-specific frontmatter
   3. Generation completes in under 50ms for a 50-slide presentation
   4. Slide changes trigger regeneration without infinite HMR loop (write-lock + content hash or `src` import)
   5. CLI commands follow noun-verb pattern (e.g., `tedify slide create`, `tedify presentation list`) for all slide and presentation operations, using modular command registration for extensibility
   6. All CLI commands support `--json` flag returning structured JSON with consistent envelope format
   7. `tedify serve <id>` starts Slidev dev server pointing at the correct presentation directory
   8. Asset URLs in generated slides.md use the canonical `/@tedify-assets/` scheme from the StorageAdapter
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 02-01: slides.md generation pipeline with loop prevention and frontmatter preservation
-- [ ] 02-02: @tedify/cli with presentation and slide commands (modular registration)
-- [ ] 02-03: `tedify serve` command with Slidev dev server integration
+- [ ] 02-01-PLAN.md -- Manifest-based slides.md generation pipeline (src: import pattern, frontmatter preservation, <50ms perf)
+- [ ] 02-02-PLAN.md -- @tedify/cli package with presentation and slide commands (Commander.js, --json, auto-regeneration)
+- [ ] 02-03-PLAN.md -- `tedify serve` command with Slidev programmatic dev server integration
 
 ### Phase 3: MCP Server & Live Reload
 **Goal**: An AI agent can create and modify slides via MCP tool calls and see changes reflected in the browser within 1 second
@@ -163,8 +163,8 @@ Dependency graph:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Layer & Monorepo Foundation | 2/3 | In Progress|  |
-| 2. Generation Pipeline & CLI | 0/3 | Not started | - |
+| 1. Data Layer & Monorepo Foundation | 3/3 | Complete |  |
+| 2. Generation Pipeline & CLI | 0/3 | Planned | - |
 | 3. MCP Server, Live Reload & HTTP API | 0/3 | Not started | - |
 | 4. Template System & Component Registry | 0/3 | Not started | - |
 | 5. Google Slides Embed | 0/1 | Not started | - |
