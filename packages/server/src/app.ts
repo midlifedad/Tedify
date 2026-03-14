@@ -13,6 +13,7 @@
 
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { secureHeaders } from 'hono/secure-headers';
 import { serveStatic } from '@hono/node-server/serve-static';
 import type { Database, StorageAdapter } from '@tedify/core';
 import { presentationRoutes } from './routes/presentations.js';
@@ -28,6 +29,16 @@ export function createApp(db: Database, storage: StorageAdapter) {
 
   // Middleware
   app.use('*', cors());
+  app.use('*', secureHeaders({
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+      frameSrc: ["'self'", 'https://docs.google.com'],
+      connectSrc: ["'self'", 'wss:', 'ws:'],
+    },
+  }));
 
   // WebSocket live reload
   const { injectWebSocket, broadcast } = setupWebSocket(app);

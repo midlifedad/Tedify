@@ -1,7 +1,11 @@
 /**
  * Lazy-init singleton for DB + storage context.
  *
- * On first call, creates a PGLite database and LocalFSAdapter.
+ * On first call, creates a database and storage adapter based on
+ * TEDIFY_MODE environment variable:
+ * - 'local' (default): PGLite + LocalFSAdapter
+ * - 'cloud': postgres.js + S3Adapter (Cloudflare R2)
+ *
  * Subsequent calls return the same instances. resetContext() clears
  * the singletons for testing. setContext() allows injecting a
  * pre-built context (used in tests).
@@ -10,6 +14,7 @@
 import {
   createDatabase,
   LocalFSAdapter,
+  S3Adapter,
   type Database,
   type StorageAdapter,
 } from '@tedify/core';
@@ -25,8 +30,9 @@ let _initPromise: Promise<Context> | null = null;
 /**
  * Get the shared DB + storage context, initializing on first call.
  *
- * Uses TEDIFY_DATA_DIR env var for base data directory, defaulting
- * to ./data for both DB and storage subdirectories.
+ * Uses TEDIFY_MODE env var to determine adapter mode:
+ * - 'local' (default): PGLite + local filesystem
+ * - 'cloud': postgres.js + Cloudflare R2
  */
 export async function getContext(): Promise<Context> {
   if (_context) return _context;
@@ -41,6 +47,35 @@ export async function getContext(): Promise<Context> {
 }
 
 async function initContext(): Promise<Context> {
+  const mode = process.env['TEDIFY_MODE'] ?? 'local';
+
+  if (mode === 'cloud') {
+    return initCloudContext();
+  }
+
+  return initLocalContext();
+}
+
+/** Cloud mode: postgres.js + S3Adapter, no pushSchema */
+async function initCloudContext(): Promise<Context> {
+  const db = createDatabase({
+    mode: 'cloud',
+    url: process.env['DATABASE_URL']!,
+  });
+
+  const storage = new S3Adapter({
+    bucket: process.env['R2_BUCKET']!,
+    accountId: process.env['R2_ACCOUNT_ID']!,
+    accessKeyId: process.env['R2_ACCESS_KEY_ID']!,
+    secretAccessKey: process.env['R2_SECRET_ACCESS_KEY']!,
+    publicUrl: process.env['R2_PUBLIC_URL'],
+  });
+
+  return { db, storage };
+}
+
+/** Local mode: PGLite + LocalFSAdapter with schema push */
+async function initLocalContext(): Promise<Context> {
   const baseDir = process.env['TEDIFY_DATA_DIR'] ?? './data';
   const dbDir = `${baseDir}/pglite`;
   const storageDir = `${baseDir}/presentations`;
