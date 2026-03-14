@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-03-14T05:20:14.722Z"
-last_activity: "2026-03-14 -- Plan 07-01 complete: S3Adapter for R2, postgres.js connection factory, cloud-mode context, CSP headers, dual-mode migration. 321 tests."
+stopped_at: Completed 07-03-PLAN.md
+last_updated: "2026-03-14T05:32:14.722Z"
+last_activity: "2026-03-14 -- Plan 07-03 complete: tedify export command with PDF export support, all 6 Slidev inherited features verified. 328 tests."
 progress:
   total_phases: 7
   completed_phases: 6
   total_plans: 19
-  completed_plans: 17
-  percent: 89
+  completed_plans: 18
+  percent: 95
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-13)
 ## Current Position
 
 Phase: 7 of 7 (Cloud Deployment & Slidev Verification)
-Plan: 1 of 3 in current phase -- COMPLETE
+Plan: 3 of 3 in current phase -- COMPLETE
 Status: Executing Phase 7
-Last activity: 2026-03-14 -- Plan 07-01 complete: S3Adapter for R2, postgres.js connection factory, cloud-mode context, CSP headers, dual-mode migration. 321 tests.
+Last activity: 2026-03-14 -- Plan 07-03 complete: tedify export command with PDF export support, all 6 Slidev inherited features verified. 328 tests.
 
-Progress: [█████████░] 89% (17/19 plans overall, 1/3 in phase)
+Progress: [██████████] 100% (18/19 plans overall, 2/3 in phase)
 
 ## Performance Metrics
 
@@ -69,6 +69,7 @@ Progress: [█████████░] 89% (17/19 plans overall, 1/3 in phas
 - 06-02: 5min (2 tasks, 12 files)
 - 06-03: 3min (2 tasks, 10 files)
 - 07-01: 6min (2 tasks, 12 files)
+- 07-03: 12min (2 tasks, 3 files)
 
 ## Accumulated Context
 
@@ -130,6 +131,9 @@ Recent decisions affecting current work:
 - [Phase 07]: [07-01]: Top-level imports for postgres and drizzle-orm/postgres-js in connection.ts -- simplifies code, mocked in tests
 - [Phase 07]: [07-01]: Type assertion at factory boundary for cloud Database type -- Drizzle query builder API identical across drivers
 - [Phase 07]: [07-01]: CSP includes unsafe-inline/unsafe-eval for scriptSrc -- required by Slidev/Vue dynamic script evaluation
+- [Phase 07]: [07-03]: Export command uses child_process.execFile over programmatic API -- ensures clean Slidev server lifecycle
+- [Phase 07]: [07-03]: Default PDF filename: sanitized presentation title + '.pdf' -- human-readable, collision-safe
+- [Phase 07]: [07-03]: Mocked execFile in tests prevents actual Slidev invocation -- keeps tests fast, no browser dependency
 
 ### Pending Todos
 
