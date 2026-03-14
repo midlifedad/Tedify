@@ -1,0 +1,19 @@
+{
+  "name": "@tedify/dashboard",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "vue": "^3.5",
+    "vue-router": "^4.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0",
+    "@vitejs/plugin-vue": "latest",
+    "unocss": "^66.0",
+    "@unocss/preset-wind3": "^66.0",
+    "@unocss/reset": "^66.0",
+    "typescript": "^5.5.0",
+    "@vue/test-utils": "latest",
+    "happy-dom": "latest"
+  }
+}

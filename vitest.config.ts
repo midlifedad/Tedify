@@ -11,5 +11,6 @@ export default defineConfig({
   test: {
     globals: false,
     include: ['packages/*/src/**/*.test.ts'],
+    environmentMatchGlobs: [['packages/dashboard/**', 'happy-dom']],
   },
 });
