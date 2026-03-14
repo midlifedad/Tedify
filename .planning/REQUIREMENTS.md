@@ -9,23 +9,23 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Presentation Management
 
-- [ ] **PRES-01**: User can create a new presentation with title and optional description
-- [ ] **PRES-02**: User can list all presentations showing title, date, and slide count
-- [ ] **PRES-03**: User can archive a presentation to remove it from the active list
-- [ ] **PRES-04**: User can search presentations by title
-- [ ] **PRES-05**: User can delete a presentation and all its slides
-- [ ] **PRES-06**: User can view a single presentation's details (title, description, theme, slide count, dates)
-- [ ] **PRES-07**: User can update a presentation's title, description, or theme
+- [x] **PRES-01**: User can create a new presentation with title and optional description
+- [x] **PRES-02**: User can list all presentations showing title, date, and slide count
+- [x] **PRES-03**: User can archive a presentation to remove it from the active list
+- [x] **PRES-04**: User can search presentations by title
+- [x] **PRES-05**: User can delete a presentation and all its slides
+- [x] **PRES-06**: User can view a single presentation's details (title, description, theme, slide count, dates)
+- [x] **PRES-07**: User can update a presentation's title, description, or theme
 - [ ] **PRES-08**: User can start a dev server for a presentation via `tedify serve <id>` to view it in a browser
 
 ### Slide Operations
 
-- [ ] **SLIDE-01**: User can create a new slide with Markdown content in a presentation
-- [ ] **SLIDE-02**: User can view a slide's Markdown content and metadata
-- [ ] **SLIDE-03**: User can update a slide's Markdown content
-- [ ] **SLIDE-04**: User can delete a slide from a presentation
-- [ ] **SLIDE-05**: User can reorder slides within a presentation by changing position
-- [ ] **SLIDE-06**: User can duplicate an existing slide within the same presentation
+- [x] **SLIDE-01**: User can create a new slide with Markdown content in a presentation
+- [x] **SLIDE-02**: User can view a slide's Markdown content and metadata
+- [x] **SLIDE-03**: User can update a slide's Markdown content
+- [x] **SLIDE-04**: User can delete a slide from a presentation
+- [x] **SLIDE-05**: User can reorder slides within a presentation by changing position
+- [x] **SLIDE-06**: User can duplicate an existing slide within the same presentation
 
 ### Generation Pipeline
 
@@ -181,20 +181,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PRES-01 | Phase 1 | Pending |
-| PRES-02 | Phase 1 | Pending |
-| PRES-03 | Phase 1 | Pending |
-| PRES-04 | Phase 1 | Pending |
-| PRES-05 | Phase 1 | Pending |
-| PRES-06 | Phase 1 | Pending |
-| PRES-07 | Phase 1 | Pending |
+| PRES-01 | Phase 1 | Complete |
+| PRES-02 | Phase 1 | Complete |
+| PRES-03 | Phase 1 | Complete |
+| PRES-04 | Phase 1 | Complete |
+| PRES-05 | Phase 1 | Complete |
+| PRES-06 | Phase 1 | Complete |
+| PRES-07 | Phase 1 | Complete |
 | PRES-08 | Phase 2 | Pending |
-| SLIDE-01 | Phase 1 | Pending |
-| SLIDE-02 | Phase 1 | Pending |
-| SLIDE-03 | Phase 1 | Pending |
-| SLIDE-04 | Phase 1 | Pending |
-| SLIDE-05 | Phase 1 | Pending |
-| SLIDE-06 | Phase 1 | Pending |
+| SLIDE-01 | Phase 1 | Complete |
+| SLIDE-02 | Phase 1 | Complete |
+| SLIDE-03 | Phase 1 | Complete |
+| SLIDE-04 | Phase 1 | Complete |
+| SLIDE-05 | Phase 1 | Complete |
+| SLIDE-06 | Phase 1 | Complete |
 | GEN-01 | Phase 2 | Pending |
 | GEN-02 | Phase 2 | Pending |
 | GEN-03 | Phase 2 | Pending |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-14T01:08:00Z"
-last_activity: 2026-03-14 -- Plan 01-02 complete: Drizzle schema, PGLite connection, StorageAdapter, test infrastructure
+stopped_at: Completed 01-03-PLAN.md (Phase 1 complete)
+last_updated: "2026-03-14T01:15:40Z"
+last_activity: 2026-03-14 -- Plan 01-03 complete: 14 CRUD operations (7 presentation + 7 slide) with 60 tests
 progress:
   total_phases: 7
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
-  percent: 67
+  completed_plans: 3
+  percent: 100
 ---
 
 # Project State
@@ -21,33 +21,34 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 1 - Data Layer & Monorepo Foundation
+**Current focus:** Phase 1 complete. Ready for Phase 2 - Generation Pipeline & CLI
 
 ## Current Position
 
-Phase: 1 of 7 (Data Layer & Monorepo Foundation)
-Plan: 2 of 3 in current phase
-Status: Executing
-Last activity: 2026-03-14 -- Plan 01-02 complete: Drizzle schema, PGLite connection, StorageAdapter, test infrastructure
+Phase: 1 of 7 (Data Layer & Monorepo Foundation) -- COMPLETE
+Plan: 3 of 3 in current phase
+Status: Phase Complete
+Last activity: 2026-03-14 -- Plan 01-03 complete: 14 CRUD operations (7 presentation + 7 slide) with 60 tests
 
-Progress: [██████░░░░] 67% (2/3 plans in phase)
+Progress: [██████████] 100% (3/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 3min
-- Total execution time: 6min
+- Total execution time: 10min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 - Data Layer | 2/3 | 6min | 3min |
+| 1 - Data Layer | 3/3 | 10min | 3min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
 - 01-02: 3min (2 tasks, 10 files)
+- 01-03: 4min (2 tasks, 6 files)
 
 *Updated after each plan completion*
 
@@ -66,6 +67,9 @@ Recent decisions affecting current work:
 - [01-01]: Live-types pattern resolves via Vitest custom conditions, not raw node --eval (pnpm strict hoisting)
 - [01-02]: pushSchema from drizzle-kit/api works correctly for test DB setup; raw SQL fallback included for resilience
 - [01-02]: Column helpers are functions (not constants) to avoid shared Drizzle column references across tables
+- [01-03]: All operations use dependency injection (db + storage as args) -- no globals, enables isolated testing
+- [01-03]: Slide filenames use UUID prefix (8-char) for stability across reorders -- positions change but files don't
+- [01-03]: createPresentation uses insert-then-update to get UUID before building directoryPath
 
 ### Pending Todos
 
@@ -93,7 +97,7 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: Completed 01-02-PLAN.md
+Stopped at: Completed 01-03-PLAN.md (Phase 1 complete)
 Resume file: None
 
 ---
