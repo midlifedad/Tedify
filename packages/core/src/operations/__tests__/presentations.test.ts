@@ -262,7 +262,7 @@ describe('deletePresentation', () => {
   });
 
   it('cascade-deletes slides when presentation is deleted', async () => {
-    const { slides } = await import('../../../db/schema');
+    const { slides } = await import('../../db/schema');
     const { eq } = await import('drizzle-orm');
 
     const pres = await createPresentation(testDb.db, storage, { title: 'With Slides' });

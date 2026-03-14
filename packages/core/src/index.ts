@@ -41,3 +41,15 @@ export type {
 export type { StorageAdapter } from './storage/adapter';
 export { ASSET_URL_PREFIX } from './storage/adapter';
 export { LocalFSAdapter } from './storage/local-fs';
+
+// ─── Operations: Presentations ────────────────────────────────────────────
+
+export {
+  createPresentation,
+  listPresentations,
+  getPresentation,
+  updatePresentation,
+  searchPresentations,
+  archivePresentation,
+  deletePresentation,
+} from './operations/presentations';
