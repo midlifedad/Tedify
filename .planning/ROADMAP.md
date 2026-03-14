@@ -144,12 +144,12 @@ Plans:
   5. CSP headers configured for Google Slides embeds (`frame-src https://docs.google.com`)
   6. Presenter mode works with generated slides (speaker notes, slide preview, remote sync)
   7. Presentations can be exported to PDF via Playwright
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 07-01: S3 storage adapter and production Postgres connection
-- [ ] 07-02: Railway deployment pipeline and tedify.app setup
-- [ ] 07-03: Slidev feature verification (presenter mode, PDF export, transitions)
+- [ ] 07-01-PLAN.md -- S3Adapter + cloud Postgres connection factory, cloud mode context, CSP headers
+- [ ] 07-02-PLAN.md -- Railway deployment (Dockerfile, railway.json) and tedify.app setup
+- [ ] 07-03-PLAN.md -- tedify export command + Slidev feature verification (presenter mode, PDF export, transitions, dark mode)
 
 ## Progress
 
