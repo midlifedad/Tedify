@@ -40,7 +40,7 @@ export async function createSlide(
   storage: StorageAdapter,
   input: CreateSlideInput
 ): Promise<SlideRow> {
-  const { presentationId, content, title, layout, position: requestedPosition } = input;
+  const { presentationId, content, title, layout, position: requestedPosition, templateId } = input;
 
   // Determine position
   let position: number;
@@ -82,6 +82,7 @@ export async function createSlide(
       position,
       title: title ?? null,
       layout: layout ?? 'default',
+      templateId: templateId ?? null,
       markdownFilename: '__placeholder__',
     })
     .returning();

@@ -7,7 +7,7 @@
  */
 
 import type { InferSelectModel } from 'drizzle-orm';
-import type { presentations, slides } from './db/schema';
+import type { presentations, slides, templates, components } from './db/schema';
 
 // ─── Presentation types ────────────────────────────────────────────────────
 
@@ -37,6 +37,7 @@ export interface CreateSlideInput {
   title?: string;
   layout?: string;
   position?: number;
+  templateId?: string;
 }
 
 export interface UpdateSlideInput {
@@ -50,3 +51,49 @@ export type SlideRow = InferSelectModel<typeof slides>;
 export interface SlideWithContent extends SlideRow {
   content: string;
 }
+
+// ─── Template types ─────────────────────────────────────────────────────
+
+export interface TemplateParameter {
+  name: string;
+  type: 'string' | 'number' | 'boolean';
+  description: string;
+  required: boolean;
+  defaultValue?: string;
+}
+
+export interface CreateTemplateInput {
+  name: string;
+  category?: string;
+  description?: string;
+  layout?: string;
+  markdownTemplate: string;
+  parameters?: TemplateParameter[];
+  componentIds?: string[];
+}
+
+export type TemplateRow = InferSelectModel<typeof templates>;
+
+// ─── Component types ───────────────────────────────────────────────────
+
+export interface ComponentParameter {
+  name: string;
+  type: 'string' | 'number' | 'boolean' | 'array';
+  description: string;
+  required: boolean;
+  defaultValue?: string;
+}
+
+export interface CreateComponentInput {
+  name: string;
+  slug: string;
+  category: string;
+  vueComponent: string;
+  description?: string;
+  sourcePackage?: string;
+  parameters?: ComponentParameter[];
+  dependencies?: string[];
+  exampleUsage?: string;
+}
+
+export type ComponentRow = InferSelectModel<typeof components>;
