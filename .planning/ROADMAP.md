@@ -128,7 +128,7 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 06-01-PLAN.md -- Scaffold @tedify/dashboard package, API client, WebSocket composable, presentation card grid with search
+- [x] 06-01-PLAN.md -- Scaffold @tedify/dashboard package, API client, WebSocket composable, presentation card grid with search
 - [ ] 06-02-PLAN.md -- Slide overview grid with drag-and-drop reordering, inline Markdown editor, template parameter form
 - [ ] 06-03-PLAN.md -- Template and component browser panel, Hono serveStatic integration for production serving
 
@@ -170,7 +170,7 @@ Dependency graph:
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
 | 5. Google Slides Embed | 2/2 | Complete | 2026-03-14 |
-| 6. Dashboard UI | 0/3 | Planned | - |
+| 6. Dashboard UI | 1/3 | In Progress | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
 
 ---

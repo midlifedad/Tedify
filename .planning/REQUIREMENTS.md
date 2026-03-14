@@ -72,7 +72,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### User Interface
 
-- [ ] **UI-01**: User can browse presentations in a dashboard with card grid, thumbnails, and search
+- [x] **UI-01**: User can browse presentations in a dashboard with card grid, thumbnails, and search
 - [ ] **UI-02**: User can drag-and-drop to reorder slides in overview grid (updates DB positions, triggers regeneration)
 - [ ] **UI-03**: User can browse templates and components in a visual browser panel with previews
 - [ ] **UI-04**: User can edit slide content inline with a Markdown editor
