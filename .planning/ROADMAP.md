@@ -147,9 +147,9 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 07-01-PLAN.md -- S3Adapter + cloud Postgres connection factory, cloud mode context, CSP headers
-- [ ] 07-02-PLAN.md -- Railway deployment (Dockerfile, railway.json) and tedify.app setup
-- [ ] 07-03-PLAN.md -- tedify export command + Slidev feature verification (presenter mode, PDF export, transitions, dark mode)
+- [x] 07-01-PLAN.md -- S3Adapter + cloud Postgres connection factory, cloud mode context, CSP headers
+- [x] 07-02-PLAN.md -- Railway deployment (Dockerfile, railway.json) and tedify.app setup
+- [x] 07-03-PLAN.md -- tedify export command + Slidev feature verification (presenter mode, PDF export, transitions, dark mode)
 
 ## Progress
 
@@ -171,7 +171,7 @@ Dependency graph:
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
 | 5. Google Slides Embed | 2/2 | Complete | 2026-03-14 |
 | 6. Dashboard UI | 3/3 | Complete | 2026-03-14 |
-| 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
+| 7. Cloud Deployment & Slidev Verification | 3/3 | Complete | 2026-03-14 |
 
 ---
 
