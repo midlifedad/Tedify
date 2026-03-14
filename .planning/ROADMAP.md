@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Generation Pipeline & CLI** - Per-slide-to-slides.md pipeline, CLI with all CRUD operations and --json output
 - [ ] **Phase 3: MCP Server & Live Reload** - Agent-callable MCP tools over stdio, WebSocket live reload on changes
 - [x] **Phase 4: Template System & Component Registry** - Parameterized templates, component registry, curated starter libraries (completed 2026-03-14)
-- [ ] **Phase 5: Google Slides Embed** - Embed-by-reference with URL parsing, iframe rendering, embed badges
+- [x] **Phase 5: Google Slides Embed** - Embed-by-reference with URL parsing, iframe rendering, embed badges (completed 2026-03-14)
 - [ ] **Phase 6: Dashboard UI** - Presentation dashboard, drag-and-drop reordering, inline editor, template/component browser
 - [ ] **Phase 7: Cloud Deployment & Slidev Verification** - Production Postgres, S3 storage, tedify.app deployment, Slidev feature verification
 
@@ -113,7 +113,7 @@ Plans:
 
 Plans:
 - [x] 05-01-PLAN.md -- Core embed operations: URL parser (10+ formats), createEmbedSlide with iframe layout, duplicateSlide embedSource fix
-- [ ] 05-02-PLAN.md -- Interface wiring: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route
+- [x] 05-02-PLAN.md -- Interface wiring: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route
 
 ### Phase 6: Dashboard UI
 **Goal**: Users can browse, manage, and edit presentations through a visual web interface with drag-and-drop reordering and template/component discovery
@@ -169,7 +169,7 @@ Dependency graph:
 | 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
-| 5. Google Slides Embed | 1/2 | In Progress | - |
+| 5. Google Slides Embed | 2/2 | Complete | 2026-03-14 |
 | 6. Dashboard UI | 0/3 | Not started | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
 

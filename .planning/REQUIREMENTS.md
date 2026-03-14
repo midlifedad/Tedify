@@ -65,10 +65,10 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Google Slides Embed
 
-- [ ] **GSLD-01**: User can embed a Google Slides slide by URL into a Tedify presentation
-- [ ] **GSLD-02**: Embedded slides render live via iframe showing current Google Slides content
-- [ ] **GSLD-03**: Embedded slides display an embed badge in the overview grid
-- [ ] **GSLD-04**: System parses Google Slides URLs to extract presentation ID and optional slide ID
+- [x] **GSLD-01**: User can embed a Google Slides slide by URL into a Tedify presentation
+- [x] **GSLD-02**: Embedded slides render live via iframe showing current Google Slides content
+- [x] **GSLD-03**: Embedded slides display an embed badge in the overview grid
+- [x] **GSLD-04**: System parses Google Slides URLs to extract presentation ID and optional slide ID
 
 ### User Interface
 
@@ -216,10 +216,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMP-03 | Phase 4 | Complete |
 | COMP-04 | Phase 4 | Complete |
 | COMP-05 | Phase 4 | Complete |
-| GSLD-01 | Phase 5 | Pending |
-| GSLD-02 | Phase 5 | Pending |
-| GSLD-03 | Phase 5 | Pending |
-| GSLD-04 | Phase 5 | Pending |
+| GSLD-01 | Phase 5 | Complete |
+| GSLD-02 | Phase 5 | Complete |
+| GSLD-03 | Phase 5 | Complete |
+| GSLD-04 | Phase 5 | Complete |
 | API-01 | Phase 3 | Complete |
 | ASSET-01 | Phase 1+2 | Complete |
 | UI-01 | Phase 6 | Pending |

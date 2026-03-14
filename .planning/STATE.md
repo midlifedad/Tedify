@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-14T03:54:41Z"
-last_activity: "2026-03-14 -- Plan 05-01 complete: Core embed operations (URL parser, createEmbedSlide, duplicateSlide fix), 264 tests total"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-14T04:01:54Z"
+last_activity: "2026-03-14 -- Plan 05-02 complete: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route, 273 tests total"
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 13
-  completed_plans: 12
-  percent: 92
+  completed_plans: 13
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 5 in progress. Plan 01 complete (core embed operations). Plan 02 next (CLI/MCP/HTTP interface wiring).
+**Current focus:** Phase 5 complete. All 13 plans across 5 phases executed. 273 tests passing.
 
 ## Current Position
 
-Phase: 5 of 7 (Google Slides Embed)
-Plan: 1 of 2 in current phase
-Status: In Progress
-Last activity: 2026-03-14 -- Plan 05-01 complete: Core embed operations (URL parser, createEmbedSlide, duplicateSlide fix), 264 tests total
+Phase: 5 of 7 (Google Slides Embed) -- COMPLETE
+Plan: 2 of 2 in current phase -- COMPLETE
+Status: Phase 5 Complete
+Last activity: 2026-03-14 -- Plan 05-02 complete: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route, 273 tests total
 
-Progress: [█████████░] 92% (12/13 plans overall, 1/2 in phase)
+Progress: [██████████] 100% (13/13 plans overall, 2/2 in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 13
 - Average duration: 4min
-- Total execution time: 53min
+- Total execution time: 57min
 
 **By Phase:**
 
@@ -47,7 +47,7 @@ Progress: [█████████░] 92% (12/13 plans overall, 1/2 in phas
 | 2 - Generation Pipeline & CLI | 3/3 | 15min | 5min |
 | 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
 | 4 - Template System & Component Registry | 3/3 | 16min | 5min |
-| 5 - Google Slides Embed | 1/2 | 2min | 2min |
+| 5 - Google Slides Embed | 2/2 | 6min | 3min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -63,6 +63,7 @@ Progress: [█████████░] 92% (12/13 plans overall, 1/2 in phas
 - 04-02: 5min (2 tasks, 6 files)
 - 04-03: 6min (2 tasks, 18 files)
 - 05-01: 2min (2 tasks, 5 files)
+- 05-02: 4min (2 tasks, 11 files)
 
 ## Accumulated Context
 
@@ -110,6 +111,9 @@ Recent decisions affecting current work:
 - [Phase 05]: [05-01]: parseGoogleSlidesUrl uses new URL() for validation then regex on pathname for ID extraction
 - [Phase 05]: [05-01]: createEmbedSlide composes createSlide then updates slideType/embedSource in a second DB call
 - [Phase 05]: [05-01]: Markdown content for embed slides uses Slidev iframe layout with frontmatter url field
+- [Phase 05]: [05-02]: CLI embed command follows same noun-verb pattern as slide/template/component commands
+- [Phase 05]: [05-02]: MCP create_embed_slide description warns about publicly-shared requirement
+- [Phase 05]: [05-02]: HTTP embed route returns 400 (not 500) for invalid URLs since URL parse errors are client errors
 
 ### Pending Todos
 
@@ -136,8 +140,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T03:54:41Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-14T04:01:54Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
 
 ---
