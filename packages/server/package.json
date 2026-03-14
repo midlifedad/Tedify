@@ -1,0 +1,28 @@
+{
+  "name": "@tedify/server",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "tedify-server": "./src/index.ts"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "@tedify/source": "./src/index.ts",
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@tedify/core": "workspace:*",
+    "hono": "^4.12.0",
+    "@hono/node-server": "^1.19.0",
+    "@hono/node-ws": "latest"
+  }
+}
