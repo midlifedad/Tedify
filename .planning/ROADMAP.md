@@ -93,12 +93,12 @@ Plans:
   7. CLI covers template and component operations (list, search, apply, register)
   8. Agent can discover and apply templates via MCP tool calls
   9. Agent can search and query components via MCP tool calls
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 04-01: Template system with parameterized definitions and built-in templates
-- [ ] 04-02: Component registry with curated starter library
-- [ ] 04-03: CLI and MCP template/component commands
+- [ ] 04-01-PLAN.md -- Template CRUD operations (create, list, get, apply) with <<param>> substitution and 12 built-in seed templates
+- [ ] 04-02-PLAN.md -- Component registry operations (register, list, search, get) with 25 curated starter components
+- [ ] 04-03-PLAN.md -- CLI commands (template + component), MCP tools (5 new), and HTTP API routes for templates and components
 
 ### Phase 5: Google Slides Embed
 **Goal**: Users can embed Google Slides by URL into Tedify presentations, mixing external and native slides in one deck
