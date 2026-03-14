@@ -65,3 +65,8 @@ export {
   duplicateSlide,
   listSlides,
 } from './operations/slides';
+
+// ─── Generation ─────────────────────────────────────────────────────────
+
+export { generateManifest } from './generation/generate';
+export type { GenerateResult } from './generation/generate';
