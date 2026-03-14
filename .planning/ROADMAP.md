@@ -73,11 +73,11 @@ Plans:
   5. Slide changes push browser reload via WebSocket within 1 second
   6. Browser reconnects automatically with exponential backoff if WebSocket connection drops
   7. HTTP API server exposes all @tedify/core operations as REST endpoints (used by UI in both local and cloud modes)
-**Plans:** 2 plans
+**Plans:** 2/2 plans executed
 
 Plans:
-- [ ] 03-01-PLAN.md -- @tedify/mcp server with 10 core tools (modular registration, stdout redirect, Zod schemas)
-- [ ] 03-02-PLAN.md -- @tedify/server HTTP API (Hono) + WebSocket live reload with broadcast on mutations
+- [x] 03-01-PLAN.md -- @tedify/mcp server with 10 core tools (modular registration, stdout redirect, Zod schemas)
+- [x] 03-02-PLAN.md -- @tedify/server HTTP API (Hono) + WebSocket live reload with broadcast on mutations
 
 ### Phase 4: Template System & Component Registry
 **Goal**: Users and agents can discover, apply, and create templates and components to build visually rich slides without manual setup
@@ -166,7 +166,7 @@ Dependency graph:
 |-------|----------------|--------|-----------|
 | 1. Data Layer & Monorepo Foundation | 3/3 | Complete |  |
 | 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
-| 3. MCP Server, Live Reload & HTTP API | 0/2 | Planned | - |
+| 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 0/3 | Not started | - |
 | 5. Google Slides Embed | 0/1 | Not started | - |
 | 6. Dashboard UI | 0/3 | Not started | - |

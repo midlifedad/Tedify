@@ -80,7 +80,7 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### HTTP API
 
-- [ ] **API-01**: UI communicates with @tedify/core via HTTP API endpoints for all CRUD operations (works identically in local and cloud modes)
+- [x] **API-01**: UI communicates with @tedify/core via HTTP API endpoints for all CRUD operations (works identically in local and cloud modes)
 
 ### Asset Management
 
@@ -88,8 +88,8 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Live Reload
 
-- [ ] **LIVE-01**: Slide changes push browser reload via WebSocket within 1 second
-- [ ] **LIVE-02**: Browser reconnects automatically with exponential backoff if WebSocket connection drops
+- [x] **LIVE-01**: Slide changes push browser reload via WebSocket within 1 second
+- [x] **LIVE-02**: Browser reconnects automatically with exponential backoff if WebSocket connection drops
 
 ### Deployment
 
@@ -220,15 +220,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GSLD-02 | Phase 5 | Pending |
 | GSLD-03 | Phase 5 | Pending |
 | GSLD-04 | Phase 5 | Pending |
-| API-01 | Phase 3 | Pending |
+| API-01 | Phase 3 | Complete |
 | ASSET-01 | Phase 1+2 | Complete |
 | UI-01 | Phase 6 | Pending |
 | UI-02 | Phase 6 | Pending |
 | UI-03 | Phase 6 | Pending |
 | UI-04 | Phase 6 | Pending |
 | UI-05 | Phase 6 | Pending |
-| LIVE-01 | Phase 3 | Pending |
-| LIVE-02 | Phase 3 | Pending |
+| LIVE-01 | Phase 3 | Complete |
+| LIVE-02 | Phase 3 | Complete |
 | DEPL-01 | Phase 1 | Complete |
 | DEPL-02 | Phase 7 | Pending |
 | DEPL-03 | Phase 7 | Pending |

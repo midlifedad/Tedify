@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-14T02:45:09.438Z"
-last_activity: "2026-03-14 -- Plan 03-01 complete: @tedify/mcp package with 10 tools, 24 new tests, modular registration"
+status: completed
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-14T02:43:47Z"
+last_activity: "2026-03-14 -- Plan 03-02 complete: @tedify/server HTTP API (15 endpoints) + WebSocket live reload, Phase 3 done, 150 tests total"
 progress:
   total_phases: 7
   completed_phases: 3
   total_plans: 8
   completed_plans: 8
-  percent: 50
+  percent: 100
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 3 in progress. Plan 03-01 (MCP Server) complete. Next: Plan 03-02 (Live Reload).
+**Current focus:** Phase 3 complete. Both plans done (MCP Server + HTTP API/WebSocket). Ready for Phase 4 (Template System).
 
 ## Current Position
 
-Phase: 3 of 7 (MCP Server & Live Reload)
-Plan: 1 of 2 in current phase
-Status: In Progress
-Last activity: 2026-03-14 -- Plan 03-01 complete: @tedify/mcp package with 10 tools, 24 new tests, modular registration
+Phase: 3 of 7 (MCP Server & Live Reload) -- COMPLETE
+Plan: 2 of 2 in current phase
+Status: Complete
+Last activity: 2026-03-14 -- Plan 03-02 complete: @tedify/server HTTP API (15 endpoints) + WebSocket live reload, Phase 3 done, 150 tests total
 
-Progress: [█████░░░░░] 50% (1/2 plans in phase)
+Progress: [██████████] 100% (2/2 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 4min
-- Total execution time: 30min
+- Total execution time: 35min
 
 **By Phase:**
 
@@ -45,7 +45,7 @@ Progress: [█████░░░░░] 50% (1/2 plans in phase)
 |-------|-------|-------|----------|
 | 1 - Data Layer | 3/3 | 10min | 3min |
 | 2 - Generation Pipeline & CLI | 3/3 | 15min | 5min |
-| 3 - MCP Server & Live Reload | 1/2 | 5min | 5min |
+| 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -55,6 +55,7 @@ Progress: [█████░░░░░] 50% (1/2 plans in phase)
 - 02-02: 11min (2 tasks, 11 files)
 - 02-03: 2min (1 task, 3 files)
 - 03-01: 5min (2 tasks, 12 files)
+- 03-02: 5min (2 tasks, 14 files)
 
 *Updated after each plan completion*
 
@@ -87,6 +88,10 @@ Recent decisions affecting current work:
 - [03-01]: Used registerTool() (not deprecated tool()) for MCP SDK 1.27 best practice
 - [03-01]: Context singleton duplicated from CLI intentionally -- MCP runs as separate process
 - [03-01]: delete_slide in MCP captures presentationId before deletion for manifest regen (same CLI pattern)
+- [03-02]: Route factories accept (db, storage, broadcast) -- same DI pattern as CLI and MCP packages
+- [03-02]: Search route /search registered before /:id to prevent 'search' matching as id parameter
+- [03-02]: Backoff pure functions (calculateBackoffDelay, shouldReload) exported separately for testability
+- [03-02]: RECONNECTING_WS_SCRIPT as string constant for injection into HTML pages
 
 ### Pending Todos
 
@@ -113,8 +118,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T02:45:07.854Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-03-14
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
 
 ---
