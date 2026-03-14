@@ -109,10 +109,11 @@ Plans:
   2. Embedded slides render live via iframe showing current Google Slides content
   3. Embedded slides display an embed badge in the overview grid distinguishing them from native slides
   4. System correctly parses Google Slides URLs to extract presentation ID and optional slide ID
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 05-01: Google Slides embed type with URL parsing and iframe generation
+- [ ] 05-01-PLAN.md -- Core embed operations: URL parser (10+ formats), createEmbedSlide with iframe layout, duplicateSlide embedSource fix
+- [ ] 05-02-PLAN.md -- Interface wiring: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route
 
 ### Phase 6: Dashboard UI
 **Goal**: Users can browse, manage, and edit presentations through a visual web interface with drag-and-drop reordering and template/component discovery
@@ -168,7 +169,7 @@ Dependency graph:
 | 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
-| 5. Google Slides Embed | 0/1 | Not started | - |
+| 5. Google Slides Embed | 0/2 | Not started | - |
 | 6. Dashboard UI | 0/3 | Not started | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
 
