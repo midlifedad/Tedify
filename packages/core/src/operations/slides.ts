@@ -293,6 +293,7 @@ export async function duplicateSlide(
       title: original.title,
       layout: original.layout,
       slideType: original.slideType,
+      embedSource: original.embedSource,
       markdownFilename: '__placeholder__',
     })
     .returning();

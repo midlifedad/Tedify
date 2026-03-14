@@ -102,6 +102,22 @@ export {
   getComponentDeps,
 } from './operations/components';
 
+// ─── Types: Embeds ──────────────────────────────────────────────────────
+
+export type {
+  EmbedSource,
+  ParsedGoogleSlidesUrl,
+  CreateEmbedSlideInput,
+} from './types';
+
+// ─── Operations: Embeds ─────────────────────────────────────────────────
+
+export {
+  parseGoogleSlidesUrl,
+  buildEmbedUrl,
+  createEmbedSlide,
+} from './operations/embeds';
+
 // ─── Seed ─────────────────────────────────────────────────────────────────
 
 export { BUILT_IN_TEMPLATES, seedTemplates } from './seed/templates';
