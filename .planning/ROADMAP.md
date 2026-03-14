@@ -57,7 +57,7 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md -- Manifest-based slides.md generation pipeline (src: import pattern, frontmatter preservation, <50ms perf)
+- [x] 02-01-PLAN.md -- Manifest-based slides.md generation pipeline (src: import pattern, frontmatter preservation, <50ms perf)
 - [ ] 02-02-PLAN.md -- @tedify/cli package with presentation and slide commands (Commander.js, --json, auto-regeneration)
 - [ ] 02-03-PLAN.md -- `tedify serve` command with Slidev programmatic dev server integration
 
@@ -164,7 +164,7 @@ Dependency graph:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Layer & Monorepo Foundation | 3/3 | Complete |  |
-| 2. Generation Pipeline & CLI | 0/3 | Planned | - |
+| 2. Generation Pipeline & CLI | 1/3 | In Progress | - |
 | 3. MCP Server, Live Reload & HTTP API | 0/3 | Not started | - |
 | 4. Template System & Component Registry | 0/3 | Not started | - |
 | 5. Google Slides Embed | 0/1 | Not started | - |

@@ -29,10 +29,10 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Generation Pipeline
 
-- [ ] **GEN-01**: Per-slide Markdown files are composed into a single slides.md in database-defined order for Slidev rendering
-- [ ] **GEN-02**: Slide changes trigger slides.md regeneration without infinite HMR loop (write-lock + content hash)
-- [ ] **GEN-03**: Generation completes in under 50ms for a 50-slide presentation
-- [ ] **GEN-04**: Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) for Slidev rendering
+- [x] **GEN-01**: Per-slide Markdown files are composed into a single slides.md in database-defined order for Slidev rendering
+- [x] **GEN-02**: Slide changes trigger slides.md regeneration without infinite HMR loop (write-lock + content hash)
+- [x] **GEN-03**: Generation completes in under 50ms for a 50-slide presentation
+- [x] **GEN-04**: Generation pipeline preserves per-slide frontmatter (layout, transition, class, clicks) for Slidev rendering
 
 ### CLI Interface
 
@@ -195,10 +195,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SLIDE-04 | Phase 1 | Complete |
 | SLIDE-05 | Phase 1 | Complete |
 | SLIDE-06 | Phase 1 | Complete |
-| GEN-01 | Phase 2 | Pending |
-| GEN-02 | Phase 2 | Pending |
-| GEN-03 | Phase 2 | Pending |
-| GEN-04 | Phase 2 | Pending |
+| GEN-01 | Phase 2 | Complete |
+| GEN-02 | Phase 2 | Complete |
+| GEN-03 | Phase 2 | Complete |
+| GEN-04 | Phase 2 | Complete |
 | CLI-01 | Phase 2 | Pending |
 | CLI-02 | Phase 2 | Pending |
 | CLI-03 | Phase 4 | Pending |

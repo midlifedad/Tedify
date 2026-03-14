@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 01-03-PLAN.md (Phase 1 complete)
-last_updated: "2026-03-14T01:21:28.462Z"
-last_activity: "2026-03-14 -- Plan 01-03 complete: 14 CRUD operations (7 presentation + 7 slide) with 60 tests"
+status: in_progress
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-14T01:45:42Z"
+last_activity: "2026-03-14 -- Plan 02-01 complete: generateManifest with 8 tests (68 total)"
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 3
-  completed_plans: 3
-  percent: 100
+  completed_plans: 4
+  percent: 33
 ---
 
 # Project State
@@ -21,34 +21,36 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 1 complete. Ready for Phase 2 - Generation Pipeline & CLI
+**Current focus:** Phase 2 in progress. Plan 02-01 (generation pipeline) complete, Plan 02-02 (CLI) next.
 
 ## Current Position
 
-Phase: 1 of 7 (Data Layer & Monorepo Foundation) -- COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase Complete
-Last activity: 2026-03-14 -- Plan 01-03 complete: 14 CRUD operations (7 presentation + 7 slide) with 60 tests
+Phase: 2 of 7 (Generation Pipeline & CLI) -- IN PROGRESS
+Plan: 1 of 3 in current phase
+Status: In Progress
+Last activity: 2026-03-14 -- Plan 02-01 complete: generateManifest with 8 tests (68 total)
 
-Progress: [██████████] 100% (3/3 plans in phase)
+Progress: [███-------] 33% (1/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 4
 - Average duration: 3min
-- Total execution time: 10min
+- Total execution time: 12min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - Data Layer | 3/3 | 10min | 3min |
+| 2 - Generation Pipeline & CLI | 1/3 | 2min | 2min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
 - 01-02: 3min (2 tasks, 10 files)
 - 01-03: 4min (2 tasks, 6 files)
+- 02-01: 2min (2 tasks, 3 files)
 
 *Updated after each plan completion*
 
@@ -70,6 +72,8 @@ Recent decisions affecting current work:
 - [01-03]: All operations use dependency injection (db + storage as args) -- no globals, enables isolated testing
 - [01-03]: Slide filenames use UUID prefix (8-char) for stability across reorders -- positions change but files don't
 - [01-03]: createPresentation uses insert-then-update to get UUID before building directoryPath
+- [02-01]: Manifest src: entries contain ONLY src: path -- no inline frontmatter (avoids Slidev merge priority override)
+- [02-01]: Generation functions follow same DI pattern as operations: (db, storage, id) args
 
 ### Pending Todos
 
@@ -78,7 +82,7 @@ None.
 ### Blockers/Concerns
 
 - Phase 4: Inspira UI + UnoCSS compatibility is empirically unvalidated. Must test 2-3 representative components before finalizing the 20-30 starter set.
-- Phase 2: Slidev's native `--- src: ./slides/001.md ---` import syntax may eliminate need for file concatenation. Prototype before committing to write-lock approach.
+- ~~Phase 2: Slidev's native `--- src: ./slides/001.md ---` import syntax may eliminate need for file concatenation.~~ RESOLVED in 02-01: Manifest-based src: import approach implemented and tested. Eliminates HMR loops entirely.
 
 ### Resolved by Gap Analysis (2026-03-13)
 
@@ -97,7 +101,7 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 ## Session Continuity
 
 Last session: 2026-03-14
-Stopped at: Completed 01-03-PLAN.md (Phase 1 complete)
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None
 
 ---
