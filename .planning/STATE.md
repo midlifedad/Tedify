@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 06-03-PLAN.md
-last_updated: "2026-03-14T04:44:18Z"
+status: executing
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-03-14T04:47:45.994Z"
 last_activity: "2026-03-14 -- Plan 06-03 complete: Template & component browser with Hono serveStatic SPA integration, 293 tests total"
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 16
   percent: 93
 ---
 
@@ -37,7 +37,7 @@ Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phas
 **Velocity:**
 - Total plans completed: 15
 - Average duration: 4min
-- Total execution time: 64min
+- Total execution time: 69min
 
 **By Phase:**
 
@@ -48,7 +48,7 @@ Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phas
 | 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
 | 4 - Template System & Component Registry | 3/3 | 16min | 5min |
 | 5 - Google Slides Embed | 2/2 | 6min | 3min |
-| 6 - Dashboard UI | 3/3 | 7min | 2min |
+| 6 - Dashboard UI | 3/3 | 12min | 4min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -66,6 +66,7 @@ Progress: [█████████░] 93% (15/16 plans overall, 3/3 in phas
 - 05-01: 2min (2 tasks, 5 files)
 - 05-02: 4min (2 tasks, 11 files)
 - 06-01: 4min (2 tasks, 20 files)
+- 06-02: 5min (2 tasks, 12 files)
 - 06-03: 3min (2 tasks, 10 files)
 
 ## Accumulated Context
@@ -119,6 +120,10 @@ Recent decisions affecting current work:
 - [Phase 05]: [05-02]: HTTP embed route returns 400 (not 500) for invalid URLs since URL parse errors are client errors
 - [Phase 06]: [06-01]: @vitejs/plugin-vue, vue, @vue/test-utils, happy-dom added to root devDeps for pnpm strict hoisting compatibility with Vitest
 - [Phase 06]: [06-01]: environmentMatchGlobs used for happy-dom environment (deprecated but functional in Vitest 3.2)
+- [Phase 06]: [06-02]: VueDraggable must be stubbed in tests because SortableJS requires real DOM -- defineComponent stub renders slot content directly
+- [Phase 06]: [06-02]: vi.mock factory for vue-codemirror6 uses dynamic import to avoid hoisting issues with top-level variable references
+- [Phase 06]: [06-02]: yamlFrontmatter wraps markdown() extension for YAML frontmatter highlighting in Slidev slide content
+- [Phase 06]: [06-02]: TemplateParamForm uses slot for raw mode so PresentationView controls the MarkdownEditor instance
 - [Phase 06]: [06-03]: serveStatic placed AFTER all /api/* routes and health check to ensure API routes take priority
 - [Phase 06]: [06-03]: Dashboard build and dev scripts added to dashboard package.json (missing from plan 01)
 
@@ -147,8 +152,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14T04:44:18Z
-Stopped at: Completed 06-03-PLAN.md
+Last session: 2026-03-14T04:47:45.992Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None
 
 ---
