@@ -35,3 +35,9 @@ export type {
   SlideRow,
   SlideWithContent,
 } from './types';
+
+// ─── Storage ───────────────────────────────────────────────────────────────
+
+export type { StorageAdapter } from './storage/adapter';
+export { ASSET_URL_PREFIX } from './storage/adapter';
+export { LocalFSAdapter } from './storage/local-fs';
