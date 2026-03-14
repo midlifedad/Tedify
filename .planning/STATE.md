@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-03-14T02:49:54.441Z"
-last_activity: "2026-03-14 -- Plan 03-02 complete: @tedify/server HTTP API (15 endpoints) + WebSocket live reload, Phase 3 done, 150 tests total"
+status: executing
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-14T03:24:30.938Z"
+last_activity: "2026-03-14 -- Plan 04-02 complete: Component CRUD + search + 25 curated seed components, 201 tests total"
 progress:
   total_phases: 7
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
-  percent: 100
+  total_plans: 11
+  completed_plans: 10
+  percent: 67
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-13)
 
 **Core value:** An AI agent can create a complete, visually rich presentation through structured MCP tool calls, and a human can immediately view, tweak, reorder, and present it -- locally or from any browser.
-**Current focus:** Phase 3 complete. Both plans done (MCP Server + HTTP API/WebSocket). Ready for Phase 4 (Template System).
+**Current focus:** Phase 4 in progress. Plans 1-2 done (Template CRUD + Component Registry). Plan 3 remaining (MCP/CLI/API integration).
 
 ## Current Position
 
-Phase: 3 of 7 (MCP Server & Live Reload) -- COMPLETE
-Plan: 2 of 2 in current phase
-Status: Complete
-Last activity: 2026-03-14 -- Plan 03-02 complete: @tedify/server HTTP API (15 endpoints) + WebSocket live reload, Phase 3 done, 150 tests total
+Phase: 4 of 7 (Template System & Component Registry)
+Plan: 2 of 3 in current phase
+Status: In Progress
+Last activity: 2026-03-14 -- Plan 04-02 complete: Component CRUD + search + 25 curated seed components, 201 tests total
 
-Progress: [██████████] 100% (2/2 plans in phase)
+Progress: [██████░░░░] 67% (2/3 plans in phase)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 4min
-- Total execution time: 35min
+- Total execution time: 40min
 
 **By Phase:**
 
@@ -46,6 +46,7 @@ Progress: [██████████] 100% (2/2 plans in phase)
 | 1 - Data Layer | 3/3 | 10min | 3min |
 | 2 - Generation Pipeline & CLI | 3/3 | 15min | 5min |
 | 3 - MCP Server & Live Reload | 2/2 | 10min | 5min |
+| 4 - Template System & Component Registry | 1/3 | 5min | 5min |
 
 **Recent Trend:**
 - 01-01: 3min (2 tasks, 10 files)
@@ -56,6 +57,7 @@ Progress: [██████████] 100% (2/2 plans in phase)
 - 02-03: 2min (1 task, 3 files)
 - 03-01: 5min (2 tasks, 12 files)
 - 03-02: 5min (2 tasks, 14 files)
+- 04-01: 5min (2 tasks, 7 files)
 
 *Updated after each plan completion*
 
@@ -92,6 +94,9 @@ Recent decisions affecting current work:
 - [03-02]: Search route /search registered before /:id to prevent 'search' matching as id parameter
 - [03-02]: Backoff pure functions (calculateBackoffDelay, shouldReload) exported separately for testability
 - [03-02]: RECONNECTING_WS_SCRIPT as string constant for injection into HTML pages
+- [Phase 04]: [04-01]: applyTemplate keeps unrecognized <<param>> tokens as-is rather than stripping or erroring
+- [Phase 04]: [04-01]: seedTemplates checks row count (not names) for idempotency
+- [Phase 04]: [04-01]: Template-to-slide linking via templateId in CreateSlideInput, not post-creation update
 
 ### Pending Todos
 
@@ -118,8 +123,8 @@ Issues found by 3-agent review (integration checker, spec compliance, goal-backw
 
 ## Session Continuity
 
-Last session: 2026-03-14
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-03-14T03:24:30.936Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
 
 ---

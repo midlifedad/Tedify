@@ -49,11 +49,11 @@ Requirements for MVP release. Each maps to roadmap phases.
 
 ### Template System
 
-- [ ] **TMPL-01**: User can create parameterized slide templates with typed parameter definitions
-- [ ] **TMPL-02**: User can list and browse available templates by category
-- [ ] **TMPL-03**: User can apply a template with parameter values to create a new slide
-- [ ] **TMPL-04**: Template parameters use `<<param>>` delimiters (not `{{ }}`) to avoid Vue collision
-- [ ] **TMPL-05**: 10+ built-in templates ship with MVP (title, two-column, browser frame, quote, code, image, comparison, etc.)
+- [x] **TMPL-01**: User can create parameterized slide templates with typed parameter definitions
+- [x] **TMPL-02**: User can list and browse available templates by category
+- [x] **TMPL-03**: User can apply a template with parameter values to create a new slide
+- [x] **TMPL-04**: Template parameters use `<<param>>` delimiters (not `{{ }}`) to avoid Vue collision
+- [x] **TMPL-05**: 10+ built-in templates ship with MVP (title, two-column, browser frame, quote, code, image, comparison, etc.)
 
 ### Component Registry
 
@@ -206,11 +206,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MCP-02 | Phase 4 | Pending |
 | MCP-03 | Phase 4 | Pending |
 | MCP-04 | Phase 3 | Complete |
-| TMPL-01 | Phase 4 | Pending |
-| TMPL-02 | Phase 4 | Pending |
-| TMPL-03 | Phase 4 | Pending |
-| TMPL-04 | Phase 4 | Pending |
-| TMPL-05 | Phase 4 | Pending |
+| TMPL-01 | Phase 4 | Complete |
+| TMPL-02 | Phase 4 | Complete |
+| TMPL-03 | Phase 4 | Complete |
+| TMPL-04 | Phase 4 | Complete |
+| TMPL-05 | Phase 4 | Complete |
 | COMP-01 | Phase 4 | Pending |
 | COMP-02 | Phase 4 | Pending |
 | COMP-03 | Phase 4 | Pending |
