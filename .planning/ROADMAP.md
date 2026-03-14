@@ -112,7 +112,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md -- Core embed operations: URL parser (10+ formats), createEmbedSlide with iframe layout, duplicateSlide embedSource fix
+- [x] 05-01-PLAN.md -- Core embed operations: URL parser (10+ formats), createEmbedSlide with iframe layout, duplicateSlide embedSource fix
 - [ ] 05-02-PLAN.md -- Interface wiring: CLI embed command, MCP create_embed_slide tool, HTTP POST /api/embeds route
 
 ### Phase 6: Dashboard UI
@@ -169,7 +169,7 @@ Dependency graph:
 | 2. Generation Pipeline & CLI | 3/3 | Complete | 2026-03-14 |
 | 3. MCP Server, Live Reload & HTTP API | 2/2 | Complete | 2026-03-14 |
 | 4. Template System & Component Registry | 3/3 | Complete   | 2026-03-14 |
-| 5. Google Slides Embed | 0/2 | Not started | - |
+| 5. Google Slides Embed | 1/2 | In Progress | - |
 | 6. Dashboard UI | 0/3 | Not started | - |
 | 7. Cloud Deployment & Slidev Verification | 0/3 | Not started | - |
 
