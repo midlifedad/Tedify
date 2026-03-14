@@ -1,11 +1,37 @@
 /**
  * @tedify/core - Core data layer for Tedify presentation platform
  *
- * Future exports:
- * - Database schema and connection factory
- * - Presentation CRUD operations
- * - Slide CRUD operations
- * - StorageAdapter interface and LocalFS implementation
+ * Exports:
+ * - Database schema (5 tables)
+ * - Database connection factory
+ * - TypeScript types for operations
+ * - StorageAdapter interface and LocalFS implementation (Plan 01-02 Task 2)
  */
 
 export const VERSION = '0.1.0';
+
+// ─── Database ──────────────────────────────────────────────────────────────
+
+export {
+  presentations,
+  slides,
+  templates,
+  components,
+  assets,
+} from './db/schema';
+
+export { createDatabase } from './db/connection';
+export type { Database, DatabaseConfig } from './db/connection';
+
+// ─── Types ─────────────────────────────────────────────────────────────────
+
+export type {
+  CreatePresentationInput,
+  UpdatePresentationInput,
+  PresentationRow,
+  PresentationWithSlideCount,
+  CreateSlideInput,
+  UpdateSlideInput,
+  SlideRow,
+  SlideWithContent,
+} from './types';
