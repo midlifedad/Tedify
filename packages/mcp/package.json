@@ -1,0 +1,29 @@
+{
+  "name": "@tedify/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "tedify-mcp": "./src/index.ts"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "@tedify/source": "./src/index.ts",
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "@tedify/core": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0"
+  }
+}
